@@ -198,10 +198,10 @@ export default function TrangBaoLoiDongGop() {
   const mutationGuiMoi = useMutation({
     mutationFn: async () => {
       const thongTinTrinhDuyet = formGui.kemThongTinThietBi
-        ? typeof navigator !== 'undefined'
-          ? navigator.userAgent.slice(0, 255)
-          : undefined
-        : undefined;
+      ? typeof navigator !== 'undefined' 
+        ? navigator.userAgent.slice(0, 255)
+        : undefined
+      : undefined;
 
       const res = await mayKhachApi.post('/bao-loi-dong-gop', {
         tieuDe: formGui.tieuDe.trim(),
@@ -215,7 +215,7 @@ export default function TrangBaoLoiDongGop() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['danhSachBaoLoi'] });
       queryClient.invalidateQueries({ queryKey: ['thongKeBaoLoi'] });
-      thongBao.thanhCong('Gửi phản ánh thành công', 'Ý kiến của bạn đã được ghi nhận vào hệ thống.');
+      thongBao.thanhCong('Gửi phản ánh thành công', 'Bản ghi phản ánh của bạn đã được gửi đến ban quản trị.');
       setModalGuiMo(false);
       setFormGui({
         loaiPhanHoi: LoaiBaoLoiDongGop.BAO_LOI,
@@ -226,7 +226,7 @@ export default function TrangBaoLoiDongGop() {
       });
     },
     onError: (loi: any) => {
-      thongBao.loiHeThong(loi, 'Không thể gửi phản ánh. Vui lòng kiểm tra lại thông tin.');
+      thongBao.loiHeThong(loi, 'Không thể gửi phản ánh.');
     },
   });
 

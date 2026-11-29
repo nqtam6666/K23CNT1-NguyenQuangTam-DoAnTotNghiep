@@ -36,7 +36,6 @@ export class DichVuBaoLoiDongGopService {
   async taoBaoLoi(duLieu: TaoBaoLoiDongGopInput, nguoiDung: PayloadJwt) {
     const banGhi = await this.khoBaoLoi.tao(nguoiDung.sub, duLieu);
 
-    // Ghi nhật ký hệ thống
     await this.prisma.nhatKyHeThong.create({
       data: {
         idNguoiDung: nguoiDung.sub,
@@ -50,10 +49,7 @@ export class DichVuBaoLoiDongGopService {
         },
       },
     });
-
-    this.nhatKy.log(
-      `Người dùng [${nguoiDung.hoTen}] đã gửi báo lỗi/đóng góp: "${banGhi.tieuDe}" (${banGhi.loaiPhanHoi})`,
-    );
+    this.nhatKy.log(`Người dùng ${nguoiDung.sub} đã tạo báo lỗi / đóng góp mới: ${banGhi.id}`);
 
     return banGhi;
   }

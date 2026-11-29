@@ -459,7 +459,7 @@ export function useThongBaoThucTe(kichHoat = true) {
       toast.success('Đã phát thông báo thử nghiệm đa kênh', {
         description:
           ketQua?.thongDiep ||
-          'Đã đồng bộ thông báo trên Nền tảng LMS, màn hình Windows và kênh Gmail.',
+          'Đã đồng bộ thông báo trên SmartClass AI, màn hình Windows và kênh Gmail.',
       });
       return ketQua;
     } catch (loi: any) {
@@ -684,7 +684,7 @@ export function HopThoaiThongBaoHeThong({
       onDong={dongModal}
       eyebrow="BẢN TIN HỌC VỤ & THÔNG BÁO ĐA KÊNH"
       tieuDe="Thông báo vận hành học kỳ & Lịch học tập"
-      moTa="Đồng bộ trực tiếp trên Nền tảng LMS, màn hình Windows OS và hộp thư Gmail khi có thông báo mới, bài tập mới hoặc kết quả chấm điểm."
+      moTa="Đồng bộ trực tiếp trên SmartClass AI, màn hình Windows OS và hộp thư Gmail khi có thông báo mới, bài tập mới hoặc kết quả chấm điểm."
       kichThuoc="lon"
     >
       <div className="space-y-4">

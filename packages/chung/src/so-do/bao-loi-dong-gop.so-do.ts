@@ -12,22 +12,20 @@ export const taoBaoLoiDongGopSchema = z.object({
   tieuDe: z
     .string({ required_error: 'Tiêu đề là bắt buộc' })
     .trim()
-    .min(3, 'Tiêu đề tối thiểu 3 ký tự')
+    .min(3, 'Tiêu đề phải có ít nhất 3 ký tự')
     .max(200, 'Tiêu đề tối đa 200 ký tự'),
   noiDung: z
-    .string({ required_error: 'Nội dung mô tả là bắt buộc' })
+    .string({ required_error: 'Nội dung là bắt buộc' })
     .trim()
-    .min(10, 'Nội dung mô tả chi tiết tối thiểu 10 ký tự')
-    .max(5000, 'Nội dung mô tả tối đa 5.000 ký tự'),
-  loaiPhanHoi: z
-    .nativeEnum(LoaiBaoLoiDongGop, {
-      required_error: 'Loại phản hồi là bắt buộc',
-    })
-    .default(LoaiBaoLoiDongGop.BAO_LOI),
-  mucDoUuTien: z
-    .nativeEnum(MucDoUuTienBaoLoi)
-    .default(MucDoUuTienBaoLoi.TRUNG_BINH),
-  anhDinhKem: z.string().trim().max(500).optional().nullable(),
+    .min(10, 'Nội dung phải có ít nhất 10 ký tự')
+    .max(5000, 'Nội dung tối đa 5.000 ký tự'),
+  loaiPhanHoi: z.nativeEnum(LoaiBaoLoiDongGop, {
+    required_error: 'Loại phản hồi là bắt buộc',
+  }).default(LoaiBaoLoiDongGop.BAO_LOI),
+  mucDoUuTien: z.nativeEnum(MucDoUuTienBaoLoi, {
+    required_error: 'Mức độ ưu tiên là bắt buộc',
+  }).default(MucDoUuTienBaoLoi.TRUNG_BINH),
+  anhDinhKem: z.array(z.string().trim()).max(500).optional().nullable(),
   thongTinTrinhDuyet: z.string().trim().max(255).optional().nullable(),
 });
 

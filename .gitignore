@@ -98,6 +98,16 @@ uploads/*
 apps/api/uploads/*
 !apps/api/uploads/**/.gitkeep
 
+# Kịch bản kiểm thử E2E tạm ở thư mục gốc
+kiem-thu-*.mjs
+kiem-thu-*.js
+
+# Tệp video và đa phương tiện
+*.mp4
+*.mov
+*.mkv
+*.avi
+
 # ==========================================
 # 6. HỆ ĐIỀU HÀNH & MÔI TRƯỜNG PHÁT TRIỂN (IDE)
 # ==========================================

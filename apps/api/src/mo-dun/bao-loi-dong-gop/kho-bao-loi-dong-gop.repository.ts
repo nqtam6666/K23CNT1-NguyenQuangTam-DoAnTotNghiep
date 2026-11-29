@@ -20,7 +20,6 @@ export class KhoBaoLoiDongGopRepository {
         noiDung: duLieu.noiDung,
         loaiPhanHoi: duLieu.loaiPhanHoi,
         mucDoUuTien: duLieu.mucDoUuTien,
-        anhDinhKem: duLieu.anhDinhKem,
         thongTinTrinhDuyet: duLieu.thongTinTrinhDuyet,
         trangThai: TrangThaiBaoLoi.CHO_TIEP_NHAN,
       },

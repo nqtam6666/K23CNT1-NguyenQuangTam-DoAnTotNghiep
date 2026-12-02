@@ -280,7 +280,7 @@ export function HopThoaiDoiAnhDaiDien({
                 const tep = e.dataTransfer.files?.[0];
                 if (tep) xuLyChonTep(tep);
               }}
-              className="p-6 border-2 border-dashed border-border hover:border-accent rounded flex flex-col items-center justify-center text-center cursor-pointer transition-all hover:bg-accent-soft group"
+              className="p-6 border-2 border-dashed border-border hover:border-accent rounded flex flex-col items-center justify-center text-center cursor-pointer transition-colors duration-150 hover:bg-accent-soft group"
             >
               <div className="w-12 h-12 rounded-full bg-accent-soft text-accent flex items-center justify-center mb-2.5 group-hover:scale-105 transition-transform">
                 <Upload className="w-5 h-5" />
@@ -310,7 +310,7 @@ export function HopThoaiDoiAnhDaiDien({
                     type="button"
                     onClick={() => xuLyChonAnhMau(item.dataUri)}
                     title={item.ten}
-                    className={`relative p-2 rounded flex flex-col items-center gap-1.5 transition-all cursor-pointer border ${
+                    className={`relative p-2 rounded flex flex-col items-center gap-1.5 transition-colors duration-150 cursor-pointer border ${
                       dangChon
                         ? 'border-accent bg-accent-soft ring-2 ring-accent'
                         : 'border-border hover:border-border bg-surface '

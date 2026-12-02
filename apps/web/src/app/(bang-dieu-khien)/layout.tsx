@@ -412,14 +412,14 @@ export default function LayoutBangDieuKhien({ children }: { children: ReactNode 
         {/* Danh sách nhóm Menu Navigation */}
         <nav
           aria-label="Danh mục chức năng"
-          className="flex-1 py-3 px-2.5 space-y-4 overflow-y-auto overflow-x-hidden"
+          className="flex-1 py-3 px-2.5 space-y-4 overflow-y-auto overflow-x-clip"
         >
           {isLoading || !nguoiDung ? (
             <div className="space-y-2 px-1">
               {[1, 2, 3, 4, 5].map((i) => (
                 <div
                   key={i}
-                  className={`flex items-center gap-3 py-2.5 px-3 rounded-[var(--radius)] animate-pulse bg-[var(--active-bg)] ${
+                  className={`flex items-center gap-3 py-2.5 px-3 rounded-[var(--radius)] bg-[var(--active-bg)] ${
                     thuGon ? 'justify-center' : 'justify-center md:justify-start'
                   }`}
                 >
@@ -626,7 +626,7 @@ export default function LayoutBangDieuKhien({ children }: { children: ReactNode 
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 bg-[var(--bg)]">
+        <main className="flex-1 overflow-y-auto overflow-x-clip p-4 sm:p-6 lg:p-8 bg-[var(--bg)]">
           <div key={pathname} className="max-w-7xl mx-auto hieu-ung-chuyen-trang">
             {children}
           </div>

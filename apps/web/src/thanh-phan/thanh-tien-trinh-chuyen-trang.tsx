@@ -106,7 +106,7 @@ function ThanhTienTrinhNoiDung() {
       style={{ opacity: dangTai ? 1 : 0 }}
     >
       <div
-        className="h-[2px] bg-[var(--accent)] transition-all duration-150 ease-out"
+        className="h-[2px] bg-[var(--accent)] transition-[opacity] duration-150 ease-out"
         style={{ width: `${tienTrinh}%` }}
       />
     </div>

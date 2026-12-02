@@ -40,7 +40,7 @@ export default function TrangKhongCoQuyen() {
 
             <Link
               href="/bang-dieu-khien"
-              className="inline-flex items-center justify-center gap-2 py-[11px] px-[20px] rounded-[var(--radius)] bg-[var(--accent)] text-[var(--primary-foreground)] shadow-accent text-[13px] font-semibold transition-all hover:brightness-96"
+              className="inline-flex items-center justify-center gap-2 py-[11px] px-[20px] rounded-[var(--radius)] bg-[var(--accent)] text-[var(--primary-foreground)] shadow-accent text-[13px] font-semibold transition-colors duration-150 hover:brightness-96"
             >
               <Home strokeWidth={1.5} className="w-4 h-4" />
               Về bảng điều khiển

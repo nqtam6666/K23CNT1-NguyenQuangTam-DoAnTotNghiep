@@ -15,7 +15,7 @@ export function KhungXuong({
   return (
     <div
       style={style}
-      className={`animate-pulse bg-[var(--active-bg)] border border-[var(--border)]/60 rounded-[var(--radius)] select-none pointer-events-none ${className}`}
+      className={`bg-[var(--active-bg)] border border-[var(--border)]/60 rounded-[var(--radius)] select-none pointer-events-none ${className}`}
     />
   );
 }

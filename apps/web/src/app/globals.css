@@ -1,3 +1,4 @@
+/* Hallmark · v2.0.0 · redesign: full (/) + polish (app) · genre: modern-minimal · built: SmartClass AI */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -317,6 +318,7 @@
     font-family: var(--font-sans), "Be Vietnam Pro", system-ui, sans-serif;
     background-color: var(--bg);
     color: var(--text);
+    overflow-x: clip;
   }
 
   body {
@@ -326,12 +328,15 @@
     background-color: var(--bg);
     color: var(--text);
     min-height: 100vh;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading), "Be Vietnam Pro", system-ui, sans-serif !important;
     color: var(--text);
     letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
 
   th {

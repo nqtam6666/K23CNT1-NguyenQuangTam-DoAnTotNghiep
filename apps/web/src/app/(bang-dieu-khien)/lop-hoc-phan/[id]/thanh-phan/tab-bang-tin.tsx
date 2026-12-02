@@ -493,7 +493,7 @@ export function TabBangTin({
             {[1, 2].map((i) => (
               <div
                 key={i}
-                className="h-36 rounded-[var(--radius)] bg-[var(--surface)] border border-[var(--border)] animate-pulse"
+                className="h-36 rounded-[var(--radius)] bg-[var(--surface)] border border-[var(--border)]"
               />
             ))}
           </div>

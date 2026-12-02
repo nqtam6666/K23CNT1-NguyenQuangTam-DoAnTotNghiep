@@ -45,7 +45,7 @@ export function NutBam({
     <button
       disabled={biKhoa}
       className={cn(
-        'inline-flex items-center justify-center gap-2 py-[11px] px-[20px] font-sans text-[13px] font-semibold leading-none rounded-[var(--radius)] transition-all duration-150 cursor-pointer select-none whitespace-nowrap',
+        'inline-flex items-center justify-center gap-2 py-[11px] px-[20px] font-sans text-[13px] font-semibold leading-none rounded-[var(--radius)] transition-colors duration-150 cursor-pointer select-none whitespace-nowrap',
         'hover:brightness-96 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
         'disabled:opacity-55 disabled:cursor-not-allowed',
         lopBienThe[variant],

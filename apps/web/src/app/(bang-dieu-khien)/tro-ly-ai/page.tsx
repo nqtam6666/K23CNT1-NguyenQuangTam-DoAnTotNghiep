@@ -479,7 +479,7 @@ export default function TrangTroLyHocTap() {
                 {[1, 2, 3].map((i) => (
                   <div
                     key={i}
-                    className="h-12 rounded-[var(--radius)] bg-[var(--bg)] animate-pulse"
+                    className="h-12 rounded-[var(--radius)] bg-[var(--bg)]"
                   />
                 ))}
               </div>

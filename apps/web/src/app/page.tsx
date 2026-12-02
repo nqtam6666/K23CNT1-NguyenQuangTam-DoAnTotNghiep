@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  ArrowRight,
   BellRing,
   Check,
   FileText,
@@ -42,7 +41,7 @@ const CAU_HOI_MINH_HOA: Record<
   'khoa-chinh': {
     cauHoi: 'Khóa chính và khóa ngoại khác nhau thế nào?',
     mon: 'CSDL',
-    nguon: ['Giáo trình CSDL · Chương 2 · Đoạn 5', 'Slide tuần 3 · Trang 12'],
+    nguon: ['Giáo trình CSDL, Chương 2, Đoạn 5', 'Slide tuần 3, Trang 12'],
     traLoi: {
       'co-ban': {
         doan: 'Khóa chính giống như số căn cước của mỗi dòng trong bảng: không trùng và không được để trống. Khóa ngoại là cột trỏ sang khóa chính của bảng khác để nối hai bảng lại.',
@@ -72,7 +71,7 @@ const CAU_HOI_MINH_HOA: Record<
   'vong-lap': {
     cauHoi: 'Khi nào dùng for, khi nào dùng while?',
     mon: 'Python',
-    nguon: ['Giáo trình Python · Chương 3 · Đoạn 2', 'Slide tuần 4 · Trang 7'],
+    nguon: ['Giáo trình Python, Chương 3, Đoạn 2', 'Slide tuần 4, Trang 7'],
     traLoi: {
       'co-ban': {
         doan: 'Dùng for khi đã biết cần lặp bao nhiêu lần, ví dụ in 10 dòng. Dùng while khi chỉ biết lúc nào phải dừng, ví dụ hỏi mật khẩu đến khi nhập đúng.',
@@ -107,26 +106,26 @@ const BUOC_HOC_PHAN = [
   {
     so: '01',
     tieuDe: 'Chuẩn bị học liệu',
-    moTa: 'Giảng viên tải giáo trình, slide và video theo chương. Mỗi lần cập nhật được lưu thành một phiên bản mới.',
+    moTa: 'Giảng viên tải giáo trình, slide và video theo chương. Mỗi lần cập nhật lưu thành một phiên bản mới.',
     the: ['Tài liệu', 'Phiên bản', 'Lịch học'],
   },
   {
     so: '02',
     tieuDe: 'Lên lớp và điểm danh',
-    moTa: 'Học tại phòng hoặc trực tuyến. Sinh viên điểm danh bằng mã PIN 6 số do giảng viên phát trong buổi học.',
-    the: ['Phòng học trực tuyến', 'PIN 6 số'],
+    moTa: 'Học trực tiếp hoặc trực tuyến. Điểm danh tự động theo thời lượng, mã PIN 6 số hoặc khuôn mặt.',
+    the: ['Phòng học trực tuyến', 'PIN 6 số', 'Khuôn mặt'],
   },
   {
     so: '03',
     tieuDe: 'Bài tập và kiểm tra',
-    moTa: 'Nộp bài, làm bài kiểm tra, nhận điểm và nhận xét. Trợ lý gợi ý nhận xét, giảng viên là người xác nhận cuối cùng.',
+    moTa: 'Nộp bài, luyện tập trắc nghiệm và nhận điểm. Trợ lý gợi ý nhận xét, giảng viên là người xác nhận cuối.',
     the: ['Nộp bài', 'Chấm điểm', 'Thảo luận'],
   },
   {
     so: '04',
     tieuDe: 'Theo dõi và hỗ trợ',
-    moTa: 'Bảng kết quả theo lớp và từng sinh viên. Cảnh báo sớm khi chậm tiến độ, gợi ý nội dung ôn tập từ câu trả lời sai.',
-    the: ['Phân tích học tập', 'Cảnh báo sớm'],
+    moTa: 'Bảng điểm trọng số theo lớp và từng sinh viên. Cảnh báo sớm khi chậm tiến độ để hỗ trợ kịp thời.',
+    the: ['Sổ điểm GPA', 'Cảnh báo sớm'],
   },
 ];
 
@@ -141,7 +140,7 @@ const VAI_TRO_TRANG_CHU: Record<
     viec: [
       'Sinh câu hỏi từ tài liệu theo chương và mức độ khó',
       'Tạo đề kiểm tra kèm đáp án và lời giải thích',
-      'Gợi ý giáo án, kế hoạch bài giảng, nội dung ôn tập',
+      'Gợi ý kế hoạch bài giảng và nội dung ôn tập',
       'Mọi nội dung do trợ lý tạo đều là bản nháp chờ duyệt',
     ],
   },
@@ -164,7 +163,7 @@ const VAI_TRO_TRANG_CHU: Record<
       'Tài khoản, vai trò, năm học, môn học và lớp học phần',
       'Giới hạn lượt hỏi trợ lý mỗi ngày theo vai trò',
       'Theo dõi lượng sử dụng và chi phí của trợ lý',
-      'Nhật ký hoạt động, quy tắc sử dụng trợ lý',
+      'Nhật ký hoạt động và quy tắc sử dụng trợ lý',
     ],
   },
 };
@@ -205,22 +204,19 @@ function NhanTrangThai({
 function TheTrichDan({ children }: { children: React.ReactNode }) {
   return (
     <span className="inline-flex items-center gap-1.5 px-2 py-[3px] border border-[var(--border)] rounded-[4px] bg-[var(--bg)] font-mono text-[11px] text-[var(--accent)]">
-      <FileText className="w-3.5 h-3.5" strokeWidth={1.5} />
+      <FileText className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
       {children}
     </span>
   );
 }
 
-function DauMuc({ eyebrow, tieuDe, moTa }: { eyebrow: string; tieuDe: string; moTa: string }) {
+function DauMuc({ tieuDe, moTa }: { tieuDe: string; moTa: string }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-12 items-end mb-7">
-      <div>
-        <p className="eyebrow">{eyebrow}</p>
-        <h2 className="mt-2 text-[26px] leading-[1.25] font-semibold tracking-[-0.02em] text-[var(--text)]">
-          {tieuDe}
-        </h2>
-      </div>
-      <p className="text-[var(--muted)] max-w-[56ch]">{moTa}</p>
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-4 lg:gap-12 items-end mb-8">
+      <h2 className="text-[24px] lg:text-[28px] leading-[1.22] font-semibold tracking-[-0.022em] text-[var(--text)]">
+        {tieuDe}
+      </h2>
+      <p className="text-[15px] text-[var(--muted)] leading-[1.6] max-w-[52ch]">{moTa}</p>
     </div>
   );
 }
@@ -326,29 +322,29 @@ export default function TrangChu() {
     <div className="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
       {thongBaoChung && (
         <div className="bg-[var(--accent-soft)] border-b border-[var(--border)] text-[var(--accent)] text-xs font-medium">
-          <div className="max-w-[1180px] mx-auto px-6 py-2 flex items-center gap-2">
+          <div className="max-w-[1160px] mx-auto px-6 py-2 flex items-center gap-2">
             <BellRing className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
             <span>{thongBaoChung}</span>
           </div>
         </div>
       )}
 
-      {/* Thanh trên cùng */}
+      {/* Thanh điều hướng */}
       <header className="sticky top-0 z-40 bg-[var(--surface)] border-b border-[var(--border)]">
-        <div className="max-w-[1180px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-7 min-w-0">
+        <div className="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-8 min-w-0">
             <Link href="/" className="flex items-center gap-2.5 min-w-0">
               {LogoHeThong}
               <span className="min-w-0">
                 <span className="block font-semibold text-[15px] leading-tight truncate">
                   {tenHeThong}
                 </span>
-                <span className="block font-mono text-[11px] text-[var(--muted)] leading-tight truncate">
+                <span className="block text-[12px] text-[var(--muted)] leading-tight truncate">
                   {tenTruong}
                 </span>
               </span>
             </Link>
-            <nav aria-label="Điều hướng trang chủ" className="hidden lg:flex gap-1">
+            <nav aria-label="Điều hướng trang chủ" className="hidden lg:flex items-center gap-1">
               {[
                 ['#hanh-trinh', 'Học phần'],
                 ['#vai-tro', 'Vai trò'],
@@ -358,7 +354,7 @@ export default function TrangChu() {
                 <a
                   key={href}
                   href={href}
-                  className="px-2.5 py-1.5 rounded-[4px] text-[13px] text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--active-bg)] transition-colors"
+                  className="px-3 py-1.5 rounded-[4px] text-[13px] text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--active-bg)] transition-colors duration-150"
                 >
                   {nhan}
                 </a>
@@ -373,7 +369,7 @@ export default function TrangChu() {
                 <Link
                   href="/ho-so"
                   title="Hồ sơ cá nhân"
-                  className="hidden md:flex items-center gap-2.5 pl-1 pr-2.5 py-1 border border-[var(--border)] rounded-[var(--radius)] bg-[var(--bg)] hover:border-[var(--accent)] transition-colors"
+                  className="hidden md:flex items-center gap-2.5 pl-1 pr-2.5 py-1 border border-[var(--border)] rounded-[var(--radius)] bg-[var(--bg)] hover:border-[var(--accent)] transition-colors duration-150"
                 >
                   <AnhDaiDien url={nguoiDung.anhDaiDien} hoTen={nguoiDung.hoTen} kichThuoc="sm" />
                   <span className="leading-tight">
@@ -387,7 +383,7 @@ export default function TrangChu() {
                 </Link>
                 <Link
                   href="/bang-dieu-khien"
-                  className="inline-flex items-center gap-2 h-[38px] px-4 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors"
+                  className="inline-flex items-center gap-2 h-[38px] px-4 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors duration-150"
                 >
                   <LayoutDashboard className="w-4 h-4" strokeWidth={1.5} />
                   <span className="hidden sm:inline">Vào bảng điều khiển</span>
@@ -398,7 +394,7 @@ export default function TrangChu() {
                   disabled={dangDangXuat}
                   title="Đăng xuất"
                   aria-label="Đăng xuất"
-                  className="w-9 h-9 grid place-items-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)] transition-colors disabled:opacity-50 cursor-pointer"
+                  className="w-9 h-9 grid place-items-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--danger)] hover:border-[var(--danger)] transition-colors duration-150 disabled:opacity-50 cursor-pointer"
                 >
                   <LogOut className="w-4 h-4" strokeWidth={1.5} />
                 </button>
@@ -407,14 +403,14 @@ export default function TrangChu() {
               <>
                 <Link
                   href="/dang-nhap"
-                  className="h-[34px] px-2.5 inline-flex items-center text-[13px] font-semibold text-[var(--muted)] hover:text-[var(--text)] transition-colors"
+                  className="h-[34px] px-3 inline-flex items-center text-[13px] font-semibold text-[var(--muted)] hover:text-[var(--text)] transition-colors duration-150"
                 >
                   Đăng nhập
                 </Link>
                 {choPhepDangKy && (
                   <Link
                     href="/dang-ky"
-                    className="inline-flex items-center h-[38px] px-4 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors"
+                    className="inline-flex items-center h-[38px] px-4 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors duration-150"
                   >
                     Đăng ký
                   </Link>
@@ -425,81 +421,76 @@ export default function TrangChu() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-[1180px] w-full mx-auto px-6">
-        {/* Phần đầu */}
-        <section className="py-14 grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 items-start">
-          <div>
-            <div className="flex items-center gap-2.5 mb-5">
-              <span className="eyebrow">Lớp học số</span>
-              <span className="w-7 h-px bg-[var(--border)]" />
-              <span className="eyebrow">{tenTruong}</span>
-            </div>
-            <h1 className="text-[34px] lg:text-[42px] leading-[1.18] tracking-[-0.025em] font-semibold max-w-[16ch]">
-              Lớp học, học liệu và <span className="text-[var(--accent)]">trợ lý học tập</span> trong
-              một không gian.
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-6">
+        {/* Hero — 1 ý tưởng rõ ràng, 1 khối Signature duy nhất, hiển thị trọn trong 1280x800 */}
+        <section className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] gap-10 lg:gap-12 items-center">
+          <div className="min-w-0">
+            <h1 className="text-[34px] lg:text-[44px] leading-[1.12] tracking-[-0.028em] font-semibold text-[var(--text)] max-w-[15ch]">
+              Lớp học số và trợ lý học tập trong một không gian.
             </h1>
-            <p className="mt-[18px] text-[15px] text-[var(--muted)] max-w-[52ch]">
-              Giảng viên tổ chức lớp học phần, giao bài và theo dõi tiến độ. Sinh viên học theo giáo
-              trình, nộp bài đúng hạn và hỏi đáp có trích dẫn nguồn tài liệu.
+            <p className="mt-4 text-[15px] lg:text-[16px] leading-[1.6] text-[var(--muted)] max-w-[46ch]">
+              Tổ chức lớp học phần, điểm danh trực tuyến và hỏi đáp có trích dẫn trực tiếp từ giáo trình môn học.
             </p>
-            <div className="mt-7 flex flex-wrap gap-2.5">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               {nguoiDung ? (
                 <Link
                   href={laQuanTri ? '/cai-dat' : '/bang-dieu-khien'}
-                  className="inline-flex items-center gap-2 h-[38px] px-4 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors"
+                  className="inline-flex items-center h-[40px] px-5 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors duration-150"
                 >
-                  <span>Tiếp tục với vai trò {layNhanVaiTro(nguoiDung.vaiTro)}</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  Tiếp tục với vai trò {layNhanVaiTro(nguoiDung.vaiTro)}
                 </Link>
               ) : (
                 <Link
                   href="/dang-nhap"
-                  className="inline-flex items-center gap-2 h-[38px] px-4 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors"
+                  className="inline-flex items-center h-[40px] px-5 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-[13px] font-semibold hover:brightness-95 transition-colors duration-150"
                 >
-                  <span>Đăng nhập bằng tài khoản trường</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
+                  Đăng nhập bằng tài khoản trường
                 </Link>
               )}
               <a
-                href="#hanh-trinh"
-                className="inline-flex items-center h-[38px] px-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-[13px] font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                href="#tro-ly"
+                className="inline-flex items-center h-[40px] px-4 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] text-[13px] font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150"
               >
-                Xem một học phần diễn ra thế nào
+                Thử hỏi trợ lý học tập
               </a>
             </div>
-            <dl className="mt-10 pt-5 border-t border-[var(--border)] flex flex-wrap gap-x-8 gap-y-3">
+            <dl className="mt-10 pt-5 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <dt className="text-xs text-[var(--muted)]">Đơn vị</dt>
-                <dd className="mt-0.5 text-[13px] font-semibold">{tenTruong}</dd>
+                <dt className="text-xs text-[var(--muted)]">Đơn vị triển khai</dt>
+                <dd className="mt-1 text-[13px] font-semibold text-[var(--text)]">{tenTruong}</dd>
               </div>
               <div>
                 <dt className="text-xs text-[var(--muted)]">Hỗ trợ học vụ</dt>
-                <dd className="mt-0.5 text-[13px] font-mono font-medium tabular-nums">{soDienThoai}</dd>
+                <dd className="mt-1 text-[13px] font-mono font-medium tabular-nums text-[var(--text)]">
+                  {soDienThoai}
+                </dd>
               </div>
               <div>
-                <dt className="text-xs text-[var(--muted)]">Giờ trực</dt>
-                <dd className="mt-0.5 text-[13px] font-mono font-medium tabular-nums">07:30 – 17:00</dd>
+                <dt className="text-xs text-[var(--muted)]">Giờ trực phòng đào tạo</dt>
+                <dd className="mt-1 text-[13px] font-mono font-medium tabular-nums text-[var(--text)]">
+                  07:30 – 17:00
+                </dd>
               </div>
             </dl>
           </div>
 
-          <div className="space-y-4">
-            <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs">
-              <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-[var(--border)]">
-                <div>
-                  <p className="text-sm font-semibold">Lịch học trong ngày</p>
-                  <p className="font-mono text-[11px] text-[var(--muted)]">Minh họa giao diện</p>
-                </div>
-                <NhanTrangThai loai="accent">
-                  <span className="w-1.5 h-1.5 rounded-full bg-current" />3 buổi
-                </NhanTrangThai>
+          {/* Signature: Lịch học trong ngày có hành động vào phòng trực tiếp */}
+          <div className="min-w-0 bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs overflow-hidden">
+            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[var(--border)]">
+              <div>
+                <p className="text-[15px] font-semibold text-[var(--text)]">Lịch học trong ngày</p>
+                <p className="text-xs text-[var(--muted)]">Không gian lớp học phần trực tuyến</p>
               </div>
+              <NhanTrangThai loai="accent">3 buổi học</NhanTrangThai>
+            </div>
+            <div className="divide-y divide-[var(--border)]">
               {[
                 {
                   bat: '07:30',
                   ket: '09:30',
                   ten: 'Mạng máy tính',
-                  meta: 'LHP-MMT-01 · Phòng A2-301',
+                  maLop: 'LHP-MMT-01',
+                  phong: 'Phòng A2-301',
                   mau: 'var(--info)',
                   xong: true,
                 },
@@ -507,7 +498,8 @@ export default function TrangChu() {
                   bat: '13:30',
                   ket: '15:30',
                   ten: 'Lập trình Python cơ bản',
-                  meta: 'LHP-PY101-02 · Trực tuyến',
+                  maLop: 'LHP-PY101-02',
+                  phong: 'Phòng trực tuyến',
                   mau: 'var(--accent)',
                   dangHoc: true,
                 },
@@ -515,35 +507,39 @@ export default function TrangChu() {
                   bat: '15:45',
                   ket: '17:45',
                   ten: 'Cơ sở dữ liệu',
-                  meta: 'LHP-CSDL-01 · Phòng B1-204',
+                  maLop: 'LHP-CSDL-01',
+                  phong: 'Phòng B1-204',
                   mau: 'var(--warn)',
                 },
               ].map((buoi) => (
                 <div
                   key={buoi.ten}
-                  className="grid grid-cols-[4px_64px_1fr_auto] gap-3 items-center px-4 py-3 border-b border-[var(--border)] last:border-b-0"
+                  className="grid grid-cols-[4px_60px_minmax(0,1fr)_auto] gap-3.5 items-center px-5 py-4"
                 >
                   <span className="self-stretch rounded-[2px]" style={{ backgroundColor: buoi.mau }} />
                   <div
-                    className={`font-mono text-xs leading-[1.35] tabular-nums ${buoi.xong ? 'text-[var(--muted)]' : ''}`}
+                    className={`font-mono text-xs leading-[1.4] tabular-nums ${buoi.xong ? 'text-[var(--muted)]' : 'text-[var(--text)]'}`}
                   >
                     {buoi.bat}
                     <span className="block text-[var(--muted)]">{buoi.ket}</span>
                   </div>
                   <div className="min-w-0">
                     <p
-                      className={`text-[13px] font-semibold leading-[1.35] truncate ${buoi.xong ? 'text-[var(--muted)]' : ''}`}
+                      className={`text-[14px] font-semibold leading-[1.35] truncate ${buoi.xong ? 'text-[var(--muted)]' : 'text-[var(--text)]'}`}
                     >
                       {buoi.ten}
                     </p>
-                    <p className="font-mono text-[11px] text-[var(--muted)] truncate">{buoi.meta}</p>
+                    <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[var(--muted)]">
+                      <span className="font-mono">{buoi.maLop}</span>
+                      <span className="truncate">{buoi.phong}</span>
+                    </div>
                   </div>
                   {buoi.xong ? (
                     <NhanTrangThai loai="muted">Đã kết thúc</NhanTrangThai>
                   ) : buoi.dangHoc ? (
                     <Link
                       href={nguoiDung ? '/lop-hoc-phan' : '/dang-nhap'}
-                      className="inline-flex items-center gap-1.5 h-[30px] px-2.5 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-xs font-semibold hover:brightness-95 transition-colors"
+                      className="inline-flex items-center gap-1.5 h-[32px] px-3 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-xs font-semibold hover:brightness-95 transition-colors duration-150"
                     >
                       <Video className="w-3.5 h-3.5" strokeWidth={1.5} />
                       Vào phòng
@@ -554,53 +550,33 @@ export default function TrangChu() {
                 </div>
               ))}
             </div>
-
-            <div className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs p-4">
-              <p className="eyebrow mb-2.5">Hỏi trợ lý · Lập trình Python cơ bản</p>
-              <p className="text-[13px] font-medium px-3 py-2.5 bg-[var(--active-bg)] border border-[var(--border)] rounded-[var(--radius)]">
-                Vòng lặp <span className="font-mono">for</span> khác <span className="font-mono">while</span>{' '}
-                ở điểm nào?
-              </p>
-              <p className="mt-2.5 text-[13px]">
-                <span className="font-mono">for</span> duyệt qua một dãy đã biết trước số phần tử, còn{' '}
-                <span className="font-mono">while</span> lặp đến khi điều kiện sai. Dùng{' '}
-                <span className="font-mono">for</span> khi biết số lần lặp, dùng{' '}
-                <span className="font-mono">while</span> khi chỉ biết điều kiện dừng.
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                <TheTrichDan>Giáo trình Python · Chương 3 · Đoạn 2</TheTrichDan>
-                <TheTrichDan>Slide tuần 4 · Trang 7</TheTrichDan>
-              </div>
-            </div>
           </div>
         </section>
 
-        {/* Một học phần */}
+        {/* Quy trình một học phần */}
         <section id="hanh-trinh" className="py-14 border-t border-[var(--border)] scroll-mt-16">
           <DauMuc
-            eyebrow="Một học phần trên SmartClass"
             tieuDe="Từ buổi học đầu tiên đến báo cáo cuối kỳ."
-            moTa="Mỗi bước dùng chung một lớp học phần: danh sách sinh viên, học liệu, bài tập, điểm danh và kết quả đều nằm ở cùng một chỗ."
+            moTa="Danh sách sinh viên, học liệu, điểm danh, bài tập và bảng điểm đều nằm chung trên một không gian lớp học phần."
           />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]">
             {BUOC_HOC_PHAN.map((buoc, i) => (
               <div
                 key={buoc.so}
-                className={`p-5 flex flex-col gap-2.5 border-[var(--border)] ${
-                  i < BUOC_HOC_PHAN.length - 1 ? 'border-b lg:border-b-0 lg:border-r' : ''
-                } ${i === 1 ? 'sm:border-b lg:border-b-0' : ''} ${i === 0 ? 'sm:border-r' : ''}`}
+                className={`p-5 flex flex-col gap-2.5 ${
+                  i < 2 ? 'sm:border-b lg:border-b-0 border-[var(--border)]' : ''
+                } ${i % 2 === 0 ? 'sm:border-r lg:border-r-0 border-[var(--border)]' : ''}`}
               >
-                <div className="flex items-center gap-2.5">
-                  <b className="font-mono text-xs font-bold text-[var(--accent)]">{buoc.so}</b>
-                  <i className="flex-1 h-px bg-[var(--border)]" />
-                </div>
-                <h3 className="text-[15px] font-semibold">{buoc.tieuDe}</h3>
-                <p className="text-[13px] text-[var(--muted)]">{buoc.moTa}</p>
+                <span className="font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
+                  {buoc.so}
+                </span>
+                <h3 className="text-[15px] font-semibold text-[var(--text)]">{buoc.tieuDe}</h3>
+                <p className="text-[13px] text-[var(--muted)] leading-[1.6]">{buoc.moTa}</p>
                 <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
                   {buoc.the.map((t) => (
                     <span
                       key={t}
-                      className="font-mono text-[11px] px-[7px] py-0.5 rounded-[4px] bg-[var(--active-bg)] text-[var(--muted)]"
+                      className="font-mono text-[11px] px-2 py-0.5 rounded-[4px] bg-[var(--active-bg)] text-[var(--muted)]"
                     >
                       {t}
                     </span>
@@ -611,14 +587,13 @@ export default function TrangChu() {
           </div>
         </section>
 
-        {/* Vai trò */}
+        {/* Phân quyền theo vai trò */}
         <section id="vai-tro" className="py-14 border-t border-[var(--border)] scroll-mt-16">
           <DauMuc
-            eyebrow="Theo vai trò"
-            tieuDe="Mỗi người thấy đúng phần việc của mình."
-            moTa="Quyền truy cập theo vai trò và theo lớp học phần. Sinh viên chỉ thấy lớp mình đã ghi danh, giảng viên chỉ quản lý lớp mình phụ trách."
+            tieuDe="Mỗi vai trò thấy đúng phần việc của mình."
+            moTa="Quyền truy cập kiểm soát theo vai trò và theo từng lớp học phần. Sinh viên chỉ thấy lớp đã ghi danh, giảng viên chỉ quản lý lớp được phân công."
           />
-          <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-6">
             <div role="tablist" aria-label="Chọn vai trò" className="flex lg:flex-col gap-1 overflow-x-auto">
               {(Object.keys(VAI_TRO_TRANG_CHU) as MaVaiTroTrangChu[]).map((ma) => {
                 const chon = ma === vaiTroChon;
@@ -629,7 +604,7 @@ export default function TrangChu() {
                     role="tab"
                     aria-selected={chon}
                     onClick={() => setVaiTroChon(ma)}
-                    className={`text-left px-4 py-3.5 rounded-[var(--radius)] border transition-colors cursor-pointer shrink-0 ${
+                    className={`text-left px-4 py-3.5 rounded-[var(--radius)] border transition-colors duration-150 cursor-pointer shrink-0 ${
                       chon
                         ? 'bg-[var(--surface)] border-[var(--border)] shadow-xs'
                         : 'border-transparent hover:bg-[var(--active-bg)]'
@@ -640,7 +615,9 @@ export default function TrangChu() {
                     >
                       {VAI_TRO_TRANG_CHU[ma].ten}
                     </span>
-                    <span className="block text-xs text-[var(--muted)]">{VAI_TRO_TRANG_CHU[ma].tomTat}</span>
+                    <span className="block text-xs text-[var(--muted)] mt-0.5">
+                      {VAI_TRO_TRANG_CHU[ma].tomTat}
+                    </span>
                   </button>
                 );
               })}
@@ -648,89 +625,93 @@ export default function TrangChu() {
 
             <div
               role="tabpanel"
-              className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs p-6 grid grid-cols-1 md:grid-cols-2 gap-6"
+              className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-6 grid grid-cols-1 md:grid-cols-2 gap-6"
             >
               <div>
-                <h3 className="text-lg font-semibold">{vaiTro.ten}</h3>
-                <p className="mt-2 text-[13px] text-[var(--muted)]">{vaiTro.moTa}</p>
+                <h3 className="text-lg font-semibold text-[var(--text)]">{vaiTro.ten}</h3>
+                <p className="mt-2 text-[14px] text-[var(--muted)] leading-[1.6]">{vaiTro.moTa}</p>
                 <ul className="mt-4 flex flex-col gap-2.5">
                   {vaiTro.viec.map((v) => (
-                    <li key={v} className="flex gap-2.5 text-[13px]">
+                    <li key={v} className="flex gap-2.5 text-[13px] text-[var(--text)]">
                       <Check className="w-4 h-4 mt-[3px] text-[var(--accent)] shrink-0" strokeWidth={1.5} />
-                      {v}
+                      <span>{v}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="border border-[var(--border)] rounded-[var(--radius)] bg-[var(--bg)] overflow-hidden self-start">
+              <div className="md:border-l md:border-[var(--border)] md:pl-6 self-start">
                 {vaiTroChon === 'gv' && (
                   <>
-                    <div className="flex justify-between items-center px-3 py-2.5 border-b border-[var(--border)] text-xs font-semibold">
+                    <div className="flex justify-between items-center pb-3 border-b border-[var(--border)] text-xs font-semibold">
                       <span>Bản nháp chờ duyệt</span>
                       <NhanTrangThai loai="warn">2 bản nháp</NhanTrangThai>
                     </div>
-                    {[
-                      { ten: 'Đề luyện tập Chương 3: Vòng lặp', phu: '10 câu · Trung bình · LHP-PY101-02', duyet: false },
-                      { ten: 'Kế hoạch bài giảng tuần 10', phu: 'Giáo án · LHP-CSDL-01', duyet: false },
-                      { ten: 'Nhận xét bài nộp · Nguyễn Văn An', phu: 'Điểm gợi ý 8.0 · Bài tập tuần 8', duyet: true },
-                    ].map((d) => (
-                      <div
-                        key={d.ten}
-                        className="flex justify-between items-center gap-3 px-3 py-2.5 border-b border-[var(--border)] last:border-b-0 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-semibold truncate">{d.ten}</p>
-                          <p className="font-mono text-[11px] text-[var(--muted)] truncate">{d.phu}</p>
+                    <div className="divide-y divide-[var(--border)]">
+                      {[
+                        { ten: 'Đề luyện tập Chương 3: Vòng lặp', ma: 'LHP-PY101-02', chiTiet: '10 câu, Trung bình', duyet: false },
+                        { ten: 'Kế hoạch bài giảng tuần 10', ma: 'LHP-CSDL-01', chiTiet: 'Giáo án', duyet: false },
+                        { ten: 'Nhận xét bài nộp Nguyễn Văn An', ma: 'Điểm gợi ý 8.0', chiTiet: 'Bài tập tuần 8', duyet: true },
+                      ].map((d) => (
+                        <div key={d.ten} className="flex justify-between items-center gap-3 py-3 text-xs">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-[var(--text)] truncate">{d.ten}</p>
+                            <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[var(--muted)]">
+                              <span className="font-mono">{d.ma}</span>
+                              <span className="truncate">{d.chiTiet}</span>
+                            </div>
+                          </div>
+                          {d.duyet ? (
+                            <NhanTrangThai loai="ok">Đã duyệt</NhanTrangThai>
+                          ) : (
+                            <span className="inline-flex h-[26px] px-2.5 items-center rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-xs font-semibold shrink-0">
+                              Duyệt
+                            </span>
+                          )}
                         </div>
-                        {d.duyet ? (
-                          <NhanTrangThai loai="ok">Đã duyệt</NhanTrangThai>
-                        ) : (
-                          <span className="inline-flex h-[26px] px-2.5 items-center rounded-[var(--radius)] bg-[var(--accent)] text-[var(--accent-foreground)] text-xs font-semibold">
-                            Duyệt
-                          </span>
-                        )}
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </>
                 )}
                 {vaiTroChon === 'sv' && (
                   <>
-                    <div className="flex justify-between items-center px-3 py-2.5 border-b border-[var(--border)] text-xs font-semibold">
+                    <div className="flex justify-between items-center pb-3 border-b border-[var(--border)] text-xs font-semibold">
                       <span>Bài tập sắp đến hạn</span>
                       <span className="font-mono text-[11px] font-normal text-[var(--muted)]">Tuần 9</span>
                     </div>
-                    {[
-                      { ten: 'Bài tập Chương 3: Vòng lặp', phu: 'LHP-PY101-02 · Hạn 23:59 05/11', nhan: 'Còn 2 ngày', loai: 'warn' as const },
-                      { ten: 'Thiết kế lược đồ quan hệ', phu: 'LHP-CSDL-01 · Hạn 23:59 08/11', nhan: 'Chưa nộp', loai: 'muted' as const },
-                      { ten: 'Báo cáo mô hình OSI', phu: 'LHP-MMT-01 · Đã chấm', nhan: '9.0', loai: 'ok' as const },
-                    ].map((b) => (
-                      <div
-                        key={b.ten}
-                        className="flex justify-between items-center gap-3 px-3 py-2.5 border-b border-[var(--border)] last:border-b-0 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-semibold truncate">{b.ten}</p>
-                          <p className="font-mono text-[11px] text-[var(--muted)] truncate">{b.phu}</p>
+                    <div className="divide-y divide-[var(--border)]">
+                      {[
+                        { ten: 'Bài tập Chương 3: Vòng lặp', ma: 'LHP-PY101-02', han: 'Hạn 23:59 05/11', nhan: 'Còn 2 ngày', loai: 'warn' as const },
+                        { ten: 'Thiết kế lược đồ quan hệ', ma: 'LHP-CSDL-01', han: 'Hạn 23:59 08/11', nhan: 'Chưa nộp', loai: 'muted' as const },
+                        { ten: 'Báo cáo mô hình OSI', ma: 'LHP-MMT-01', han: 'Đã chấm', nhan: '9.0', loai: 'ok' as const },
+                      ].map((b) => (
+                        <div key={b.ten} className="flex justify-between items-center gap-3 py-3 text-xs">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-[var(--text)] truncate">{b.ten}</p>
+                            <div className="mt-0.5 flex items-center gap-2 text-[11px] text-[var(--muted)]">
+                              <span className="font-mono">{b.ma}</span>
+                              <span className="truncate">{b.han}</span>
+                            </div>
+                          </div>
+                          <NhanTrangThai loai={b.loai}>{b.nhan}</NhanTrangThai>
                         </div>
-                        <NhanTrangThai loai={b.loai}>{b.nhan}</NhanTrangThai>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </>
                 )}
                 {vaiTroChon === 'qt' && (
                   <>
-                    <div className="flex justify-between items-center px-3 py-2.5 border-b border-[var(--border)] text-xs font-semibold">
+                    <div className="flex justify-between items-center pb-3 border-b border-[var(--border)] text-xs font-semibold">
                       <span>Hạn mức hỏi đáp mỗi ngày</span>
                       <span className="font-mono text-[11px] font-normal text-[var(--muted)]">Theo vai trò</span>
                     </div>
-                    <table className="w-full text-xs border-collapse">
+                    <table className="w-full text-xs border-collapse mt-1">
                       <thead>
                         <tr>
-                          <th className="text-left font-mono text-[11px] font-medium text-[var(--muted)] px-3 py-2 border-b border-[var(--border)]">
+                          <th className="text-left font-mono text-[11px] font-medium text-[var(--muted)] py-2 border-b border-[var(--border)]">
                             Vai trò
                           </th>
-                          <th className="text-right font-mono text-[11px] font-medium text-[var(--muted)] px-3 py-2 border-b border-[var(--border)]">
+                          <th className="text-right font-mono text-[11px] font-medium text-[var(--muted)] py-2 border-b border-[var(--border)]">
                             Giới hạn/ngày
                           </th>
                         </tr>
@@ -741,16 +722,16 @@ export default function TrangChu() {
                           ['Giảng viên', '100'],
                         ].map(([ten, so]) => (
                           <tr key={ten}>
-                            <td className="px-3 py-2.5 border-b border-[var(--border)]">{ten}</td>
-                            <td className="px-3 py-2.5 border-b border-[var(--border)] text-right font-mono tabular-nums">
+                            <td className="py-2.5 border-b border-[var(--border)]">{ten}</td>
+                            <td className="py-2.5 border-b border-[var(--border)] text-right font-mono tabular-nums">
                               {so}
                             </td>
                           </tr>
                         ))}
                       </tbody>
                     </table>
-                    <p className="px-3 py-2.5 text-[11px] text-[var(--muted)]">
-                      Chỉnh trong Cài đặt hệ thống, nhóm Trợ lý học tập.
+                    <p className="pt-3 text-[12px] text-[var(--muted)]">
+                      Điều chỉnh tại Cài đặt hệ thống, nhóm Trợ lý học tập.
                     </p>
                   </>
                 )}
@@ -759,14 +740,13 @@ export default function TrangChu() {
           </div>
         </section>
 
-        {/* Trợ lý học tập */}
+        {/* Trợ lý học tập tương tác */}
         <section id="tro-ly" className="py-14 border-t border-[var(--border)] scroll-mt-16">
           <DauMuc
-            eyebrow="Trợ lý học tập"
-            tieuDe="Trả lời từ tài liệu của môn học, không đoán."
-            moTa="Chọn một câu hỏi và mức độ giải thích. Khi tài liệu không có căn cứ, trợ lý nói rõ là chưa đủ thông tin thay vì tự suy đoán."
+            tieuDe="Trả lời từ tài liệu môn học, không suy đoán."
+            moTa="Chọn một câu hỏi và mức độ giải thích. Khi giáo trình không có căn cứ, trợ lý nêu rõ thay vì tự suy diễn."
           />
-          <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-6">
             <div>
               <div
                 role="group"
@@ -779,7 +759,7 @@ export default function TrangChu() {
                     type="button"
                     aria-pressed={mucDo === m}
                     onClick={() => setMucDo(m)}
-                    className={`h-7 px-3 rounded-[6px] text-xs font-semibold transition-colors cursor-pointer ${
+                    className={`h-7 px-3 rounded-[4px] text-xs font-semibold transition-colors duration-150 cursor-pointer ${
                       mucDo === m
                         ? 'bg-[var(--surface)] text-[var(--text)] shadow-xs'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
@@ -796,10 +776,10 @@ export default function TrangChu() {
                     type="button"
                     aria-pressed={cauChon === ma}
                     onClick={() => setCauChon(ma)}
-                    className={`text-left px-3.5 py-3 border rounded-[var(--radius)] bg-[var(--surface)] text-[13px] flex justify-between items-center gap-3 transition-colors cursor-pointer ${
+                    className={`text-left px-3.5 py-3 border rounded-[var(--radius)] bg-[var(--surface)] text-[13px] flex justify-between items-center gap-3 transition-colors duration-150 cursor-pointer ${
                       cauChon === ma
-                        ? 'border-[var(--accent)] text-[var(--accent)]'
-                        : 'border-[var(--border)] hover:border-[var(--muted)]'
+                        ? 'border-[var(--accent)] text-[var(--accent)] font-medium'
+                        : 'border-[var(--border)] text-[var(--text)] hover:border-[var(--muted)]'
                     }`}
                   >
                     <span>{CAU_HOI_MINH_HOA[ma].cauHoi}</span>
@@ -813,17 +793,17 @@ export default function TrangChu() {
 
             <div
               aria-live="polite"
-              className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs p-5"
+              className="bg-[var(--surface)] border border-[var(--border)] rounded-[var(--radius)] p-6"
             >
               <p className="text-[13px] text-[var(--muted)]">
-                Câu hỏi: <b className="font-semibold text-[var(--text)]">{cauHoi.cauHoi}</b>
+                Câu hỏi: <strong className="font-semibold text-[var(--text)]">{cauHoi.cauHoi}</strong>
               </p>
-              <div className="mt-3.5 text-sm">
+              <div className="mt-3.5 text-[14px] leading-[1.65] text-[var(--text)]">
                 {traLoi ? (
                   <>
                     <p>{traLoi.doan}</p>
                     {traLoi.y.length > 0 && (
-                      <ul className="mt-2.5 pl-[18px] list-disc space-y-1">
+                      <ul className="mt-2.5 pl-[18px] list-disc space-y-1 text-[13.5px]">
                         {traLoi.y.map((y) => (
                           <li key={y}>{y}</li>
                         ))}
@@ -840,7 +820,7 @@ export default function TrangChu() {
                   </div>
                 )}
               </div>
-              <div className="mt-4 pt-3.5 border-t border-[var(--border)] flex justify-between items-center gap-3 flex-wrap">
+              <div className="mt-5 pt-4 border-t border-[var(--border)] flex justify-between items-center gap-3 flex-wrap">
                 <div className="flex flex-wrap gap-2">
                   {cauHoi.nguon.length > 0 ? (
                     cauHoi.nguon.map((n) => <TheTrichDan key={n}>{n}</TheTrichDan>)
@@ -850,7 +830,9 @@ export default function TrangChu() {
                     </span>
                   )}
                 </div>
-                <span className="font-mono text-[11px] text-[var(--muted)]">Mức {NHAN_MUC_DO[mucDo].toLowerCase()}</span>
+                <span className="font-mono text-[11px] text-[var(--muted)]">
+                  Mức {NHAN_MUC_DO[mucDo].toLowerCase()}
+                </span>
               </div>
             </div>
           </div>
@@ -858,14 +840,14 @@ export default function TrangChu() {
       </main>
 
       <footer id="lien-he" className="border-t border-[var(--border)] bg-[var(--surface)] py-8">
-        <div className="max-w-[1180px] mx-auto px-6">
+        <div className="max-w-[1160px] mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-8">
             <div>
               <div className="flex items-center gap-2.5 mb-3">
                 {LogoHeThong}
                 <span className="font-semibold text-[15px]">{tenHeThong}</span>
               </div>
-              <p className="text-[13px] text-[var(--muted)]">
+              <p className="text-[13px] text-[var(--muted)] max-w-[38ch]">
                 Hệ thống lớp học số tích hợp trợ lý học tập. Đồ án tốt nghiệp ngành Công nghệ thông tin.
               </p>
             </div>
@@ -873,18 +855,19 @@ export default function TrangChu() {
               <h4 className="text-[13px] font-semibold mb-2">Liên hệ học vụ</h4>
               <a
                 href={`mailto:${emailLienHe}`}
-                className="block font-mono text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+                className="block font-mono text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors duration-150"
               >
                 {emailLienHe}
               </a>
-              <p className="font-mono text-[13px] text-[var(--muted)] tabular-nums">{soDienThoai}</p>
+              <p className="mt-1 font-mono text-[13px] text-[var(--muted)] tabular-nums">{soDienThoai}</p>
             </div>
             <div>
               <h4 className="text-[13px] font-semibold mb-2">Thực hiện</h4>
               <p className="text-[13px] text-[var(--muted)]">{tacGia}</p>
-              <p className="font-mono text-[13px] text-[var(--muted)] tabular-nums">
-                {maLopKhoa} · {mssv}
-              </p>
+              <div className="mt-1 flex items-center gap-2 font-mono text-[13px] text-[var(--muted)] tabular-nums">
+                <span>{maLopKhoa}</span>
+                <span>MSSV {mssv}</span>
+              </div>
             </div>
           </div>
           <div className="mt-6 pt-4 border-t border-[var(--border)] flex justify-between text-xs text-[var(--muted)]">

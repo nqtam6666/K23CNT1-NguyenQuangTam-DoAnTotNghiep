@@ -374,19 +374,20 @@ export default function TrangChiTietLopHocPhan({ params }: { params: Promise<{ i
 
       {/* Banner thông tin lớp học */}
       <div className="bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] rounded-[var(--radius)] shadow-xs overflow-hidden">
-        <div className="h-[4px] w-full bg-[var(--accent)]" />
         <div className="p-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="px-2.5 py-0.5 bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)] rounded-[var(--radius)] text-[11px] font-mono font-bold tracking-wider uppercase">
+                <span className="px-2.5 py-0.5 bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--border)] rounded-[var(--radius)] text-[11px] font-mono font-semibold">
                   {lopHocPhan.maLopHocPhan}
                 </span>
-                <span className="text-xs font-mono text-[var(--muted)]">
-                  {lopHocPhan.monHoc?.tenMonHoc} • {lopHocPhan.monHoc?.soTinChi || 3} tín chỉ
+                <span className="text-xs text-[var(--muted)]">
+                  {lopHocPhan.monHoc?.tenMonHoc}
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-sans font-semibold bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 rounded-[var(--radius)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+                <span className="text-xs font-mono text-[var(--muted)] tabular-nums">
+                  {lopHocPhan.monHoc?.soTinChi || 3} tín chỉ
+                </span>
+                <span className="inline-flex items-center text-[11px] font-sans font-semibold bg-[var(--accent-soft)] text-[var(--accent)] px-2 py-0.5 rounded-[var(--radius)]">
                   Đang học
                 </span>
               </div>
@@ -425,10 +426,10 @@ export default function TrangChiTietLopHocPhan({ params }: { params: Promise<{ i
                   className="px-3.5 py-2 rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--bg)] hover:border-[var(--accent)] flex items-center gap-2.5 transition-colors cursor-pointer"
                 >
                   <div className="text-left">
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)]">
+                    <p className="text-[11px] text-[var(--muted)]">
                       Mã mời lớp
                     </p>
-                    <p className="text-sm font-mono font-bold text-[var(--accent)] tracking-wider">
+                    <p className="text-sm font-mono font-bold text-[var(--accent)] tabular-nums">
                       {lopHocPhan.maThamGia}
                     </p>
                   </div>

@@ -333,7 +333,7 @@ export const AnimatedThemeToggler = ({
       ref={buttonRef}
       onClick={toggleTheme}
       className={cn(
-        'relative inline-flex items-center justify-center p-2 rounded border border-border bg-bg hover:bg-active-bg text-text transition-all duration-200 active:scale-95 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-accent',
+        'relative inline-flex items-center justify-center p-2 rounded border border-border bg-bg hover:bg-active-bg text-text transition-colors duration-150 active:scale-95 cursor-pointer shadow-2xs focus:outline-none focus:ring-2 focus:ring-accent',
         className
       )}
       aria-label={isDark ? 'Chuyển sang Chế độ sáng' : 'Chuyển sang Chế độ tối'}

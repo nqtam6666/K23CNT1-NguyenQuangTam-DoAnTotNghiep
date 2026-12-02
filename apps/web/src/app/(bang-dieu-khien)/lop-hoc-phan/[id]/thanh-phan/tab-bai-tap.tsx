@@ -268,7 +268,7 @@ export function TabBaiTap({ idLopHocPhan, nguoiDung, laGiaoVienLop }: ThuocTinhT
       {dangTai ? (
         <div className="space-y-4">
           {[1, 2].map((i) => (
-            <div key={i} className="h-32 rounded bg-muted/40 animate-pulse" />
+            <div key={i} className="h-32 rounded bg-muted/40" />
           ))}
         </div>
       ) : danhSachBaiTap.length === 0 ? (
@@ -736,7 +736,7 @@ export function TabBaiTap({ idLopHocPhan, nguoiDung, laGiaoVienLop }: ThuocTinhT
 
           {/* Bảng danh sách học sinh nộp bài */}
           {dangTaiBaiNop ? (
-            <div className="h-40 rounded bg-muted/40 animate-pulse" />
+            <div className="h-40 rounded bg-muted/40" />
           ) : danhSachBaiNop.length === 0 ? (
             <div className="text-center py-8 text-muted-foreground text-sm">
               Chưa có sinh viên nào nộp bài tập này.

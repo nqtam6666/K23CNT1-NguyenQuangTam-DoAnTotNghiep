@@ -96,7 +96,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="antialiased min-h-screen bg-bg text-text overflow-x-hidden">
+      <body className="antialiased min-h-screen bg-bg text-text overflow-x-clip">
         <BoCungCapGiaoDien>
           <ThanhTienTrinhChuyenTrang />
           <BoCungCapTruyVan>

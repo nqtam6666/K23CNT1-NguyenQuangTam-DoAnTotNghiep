@@ -306,7 +306,7 @@ export function TabKiemTra({ idLopHocPhan, nguoiDung, laGiaoVienLop }: ThuocTinh
             <button
               type="button"
               onClick={() => setMoModalSinhDeAI(true)}
-              className="inline-flex items-center gap-2 rounded bg-accent hover:bg-accent px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded bg-accent hover:bg-accent px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors duration-150 cursor-pointer"
             >
               <BrainCircuit className="w-4 h-4" />
               Biên soạn đề thông minh từ Tài liệu
@@ -319,7 +319,7 @@ export function TabKiemTra({ idLopHocPhan, nguoiDung, laGiaoVienLop }: ThuocTinh
       {dangTaiDanhSach ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[1, 2].map((i) => (
-            <div key={i} className="h-40 rounded bg-muted/40 animate-pulse" />
+            <div key={i} className="h-40 rounded bg-muted/40" />
           ))}
         </div>
       ) : danhSachLoc.length === 0 ? (
@@ -347,7 +347,7 @@ export function TabKiemTra({ idLopHocPhan, nguoiDung, laGiaoVienLop }: ThuocTinh
             return (
               <div
                 key={bai.id}
-                className="bg-card rounded border border-border/80 p-5 shadow-sm hover:border-border transition-all flex flex-col justify-between gap-4"
+                className="bg-card rounded border border-border/80 p-5 shadow-sm hover:border-border transition-colors duration-150 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -765,7 +765,7 @@ export function TabKiemTra({ idLopHocPhan, nguoiDung, laGiaoVienLop }: ThuocTinh
                                 [cau.id]: pa.ma,
                               }))
                             }
-                            className={`text-left px-3.5 py-2.5 rounded border text-xs transition-all cursor-pointer ${lopMau}`}
+                            className={`text-left px-3.5 py-2.5 rounded border text-xs transition-colors duration-150 cursor-pointer ${lopMau}`}
                           >
                             <span className="font-bold mr-1.5">{pa.ma}.</span>
                             {pa.noiDung}

@@ -291,7 +291,7 @@ function DongBuoiHoc({
       </div>
       <div className="min-w-0">
         {tinhTrang === 'dang' && (
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--accent)]">
+          <p className="text-[11px] font-semibold text-[var(--accent)]">
             Đang diễn ra
           </p>
         )}
@@ -299,7 +299,7 @@ function DongBuoiHoc({
           {buoi.tenLopHocPhan}
         </p>
         <p className="font-mono text-[11px] text-[var(--muted)] truncate">
-          {dongPhu.filter(Boolean).join(' · ')}
+          {dongPhu.filter(Boolean).join(' — ')}
         </p>
         {laGiangVien && tinhTrang === 'dang' && buoi.maDiemDanh && (
           <div className="mt-2 inline-flex items-center gap-2.5 px-2.5 py-1.5 border border-dashed border-[var(--accent)] rounded-[var(--radius)] bg-[var(--surface)]">
@@ -395,15 +395,14 @@ function KhoiTroLy({ thongKe, laGiangVien }: { thongKe?: ThongKeTroLy; laGiangVi
           </button>
         </form>
       )}
-      <div className="mt-3 flex flex-col gap-1.5">
+      <div className="mt-3 -mx-4 border-t border-[var(--border)] divide-y divide-[var(--border)]">
         {goiY.map((g) => (
           <Link
             key={g}
             href="/tro-ly-ai"
-            className="flex items-center justify-between gap-2 px-2.5 py-2 border border-[var(--border)] rounded-[var(--radius)] bg-[var(--bg)] text-xs hover:border-[var(--accent)] transition-colors"
+            className="flex items-center justify-between gap-2 px-4 py-2.5 text-xs text-[var(--text)] hover:bg-[var(--active-bg)] hover:text-[var(--accent)] transition-colors duration-150"
           >
             <span className="truncate">{g}</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" strokeWidth={1.5} />
           </Link>
         ))}
       </div>
@@ -556,7 +555,7 @@ export default function TrangBangDieuKhien() {
           : null,
       ]
         .filter(Boolean)
-        .join(' · ')
+        .join(' — ')
     : '';
 
   const viecCanXuLy =
@@ -672,7 +671,7 @@ export default function TrangBangDieuKhien() {
                       <p className="text-[13px] font-semibold truncate">{v.tieuDe}</p>
                       <p className="font-mono text-[11px] text-[var(--muted)] truncate">
                         {v.thoiHan
-                          ? `${v.moTa} · Hạn ${dinhDangGio(v.thoiHan)} ${dinhDangNgay(v.thoiHan)}`
+                          ? `${v.moTa} — Hạn ${dinhDangGio(v.thoiHan)} ${dinhDangNgay(v.thoiHan)}`
                           : v.moTa}
                       </p>
                     </div>

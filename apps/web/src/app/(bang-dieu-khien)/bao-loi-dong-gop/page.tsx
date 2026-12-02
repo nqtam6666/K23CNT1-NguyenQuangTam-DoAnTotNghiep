@@ -516,7 +516,7 @@ export default function TrangBaoLoiDongGop() {
             return (
               <div
                 key={item.id}
-                className="p-5 rounded bg-surface border border-border shadow-sm hover:border-accent transition-all duration-200"
+                className="p-5 rounded bg-surface border border-border shadow-sm hover:border-accent transition-colors duration-150"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
                   {/* Nội dung chính */}
@@ -976,7 +976,7 @@ export default function TrangBaoLoiDongGop() {
                     type="button"
                     key={item.tt}
                     onClick={() => setFormXuLy((f) => ({ ...f, trangThai: item.tt }))}
-                    className={`py-2 px-3 rounded-lg border text-center text-xs font-medium transition-all ${
+                    className={`py-2 px-3 rounded-lg border text-center text-xs font-medium transition-colors duration-150 ${
                       formXuLy.trangThai === item.tt
                         ? 'border-accent bg-accent text-white font-semibold'
                         : `border-border text-text ${item.color}`

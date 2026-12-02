@@ -160,7 +160,7 @@ export default function TrangThoiKhoaBieu() {
             <tbody className="divide-y divide-border">
               {isLoading ? (
                 [1, 2, 3, 4, 5, 6].map((i) => (
-                  <tr key={i} className="animate-pulse">
+                  <tr key={i} className="">
                     <td className="py-3 px-3 border-r border-border bg-bg text-center">
                       <KhungXuong className="h-4 w-12 mx-auto" />
                       <KhungXuong className="h-2.5 w-16 mx-auto mt-1" />

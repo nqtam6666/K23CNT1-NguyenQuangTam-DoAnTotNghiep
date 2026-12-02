@@ -188,7 +188,7 @@ export function LoiTatTacVu({ vaiTro }: Props) {
                 </div>
                 <ArrowRight
                   strokeWidth={1.5}
-                  className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-all shrink-0 ml-2"
+                  className="w-4 h-4 text-[var(--muted)] group-hover:text-[var(--accent)] group-hover:translate-x-0.5 transition-[color,transform] duration-150 shrink-0 ml-2"
                 />
               </Link>
             );

@@ -129,7 +129,7 @@ public class ChiTietLopHocActivity extends AppCompatActivity {
 
     private void capNhatMauTab(TextView tv, boolean dangChon) {
         tv.setBackgroundResource(dangChon ? R.drawable.bg_nut_chinh : R.drawable.bg_nut_phu);
-        tv.setTextColor(ContextCompat.getColor(this, dangChon ? R.color.white : R.color.text));
+        tv.setTextColor(ContextCompat.getColor(this, dangChon ? R.color.on_accent : R.color.text));
         int padH = TaoGiaoDienWarmMinimal.dp(this, 12);
         int padV = TaoGiaoDienWarmMinimal.dp(this, 7);
         tv.setPadding(padH, padV, padH, padV);

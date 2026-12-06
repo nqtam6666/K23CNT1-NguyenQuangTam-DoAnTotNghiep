@@ -3,17 +3,33 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Design Tokens Warm Minimal (Dark Mode - Rule 09) -->
+    <!-- Design Tokens SmartClass AI — Warm Minimal (Dark Mode, đồng bộ 100% với Web) -->
     <color name="bg">#1A1916</color>
     <color name="surface">#22211D</color>
     <color name="border">#38362F</color>
     <color name="text">#EDEAE2</color>
     <color name="muted">#9A968B</color>
-    <color name="accent">#34D399</color>
-    <color name="accent_soft">#12372B</color>
+
+    <color name="accent">#2DD4BF</color>
+    <color name="accent_pressed">#14B8A6</color>
+    <color name="accent_soft">#113632</color>
+    <color name="on_accent">#1A1916</color>
     <color name="active_bg">#2C2A24</color>
+    <color name="ripple_subtle">#26EDEAE2</color>
+
+    <color name="ok">#4ADE80</color>
+    <color name="ok_soft">#143321</color>
+    <color name="warn">#FBBF24</color>
+    <color name="warn_soft">#38280B</color>
     <color name="danger">#F87171</color>
     <color name="danger_soft">#3A1F1D</color>
     <color name="info">#38BDF8</color>
     <color name="info_soft">#14313A</color>
+
+    <!-- Token Phòng học trực tuyến (tối cố định mọi chế độ) -->
+    <color name="phong_bg">#14130F</color>
+    <color name="phong_surface">#1E1D19</color>
+    <color name="phong_border">#38362F</color>
+    <color name="phong_text">#EDEAE2</color>
+    <color name="phong_muted">#9A968B</color>
 </resources>

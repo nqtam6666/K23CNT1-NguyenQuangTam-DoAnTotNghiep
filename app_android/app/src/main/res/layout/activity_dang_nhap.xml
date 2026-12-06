@@ -3,15 +3,18 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:paddingHorizontal="20dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="28dp">
 
-        <!-- Eyebrow & Tiêu đề chuẩn baoyu-design / Warm Minimal -->
+        <!-- Nhận diện thương hiệu SmartClass AI đồng bộ với Web -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -19,76 +22,71 @@
             android:orientation="horizontal">
 
             <TextView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:background="@drawable/bg_logo_vuong"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="SC"
+                android:textColor="@color/on_accent"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:fontFamily="monospace"
-                android:letterSpacing="0.12"
-                android:text="HỆ THỐNG LỚP HỌC SỐ"
-                android:textAllCaps="true"
-                android:textColor="@color/muted"
-                android:textSize="11sp" />
+                android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_nhan_accent"
-                android:fontFamily="monospace"
-                android:paddingHorizontal="8dp"
-                android:paddingVertical="3dp"
-                android:text="ANDROID · v1.0"
-                android:textColor="@color/accent"
-                android:textSize="10.5sp"
-                android:textStyle="bold" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SmartClass AI"
+                    android:textColor="@color/text"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Trường Đại học Nguyễn Trãi"
+                    android:textColor="@color/muted"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
         </LinearLayout>
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:fontFamily="monospace"
-            android:text="SmartClass AI"
-            android:textColor="@color/text"
-            android:textSize="22sp"
-            android:textStyle="bold" />
-
-        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:lineSpacingMultiplier="1.25"
-            android:text="Quản lý lớp học phần, điểm danh thông minh, kiểm tra trắc nghiệm và tra cứu học liệu."
-            android:textColor="@color/muted"
-            android:textSize="13.5sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
             android:layout_marginTop="14dp"
-            android:background="@color/border" />
+            android:lineSpacingMultiplier="1.35"
+            android:text="Lớp học phần, điểm danh thông minh, bài tập và trợ lý học tập theo giáo trình."
+            android:textColor="@color/muted"
+            android:textSize="14sp" />
 
         <!-- Biểu mẫu Đăng nhập -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:background="@drawable/bg_the_be_mat"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:text="ĐĂNG NHẬP TÀI KHOẢN"
+                android:text="Đăng nhập tài khoản"
                 android:textColor="@color/text"
-                android:textSize="15sp"
+                android:textSize="17sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="16dp"
                 android:text="Địa chỉ Email"
                 android:textColor="@color/text"
                 android:textSize="13sp"
@@ -97,21 +95,21 @@
             <EditText
                 android:id="@+id/edtEmail"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_o_nhap"
                 android:fontFamily="monospace"
                 android:hint="hocsinh1@lms.edu.vn"
                 android:inputType="textEmailAddress"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="14dp"
                 android:textColor="@color/text"
                 android:textColorHint="@color/muted"
-                android:textSize="13sp" />
+                android:textSize="13.5sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="14dp"
                 android:text="Mật khẩu"
                 android:textColor="@color/text"
                 android:textSize="13sp"
@@ -120,12 +118,12 @@
             <EditText
                 android:id="@+id/edtMatKhau"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="48dp"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_o_nhap"
                 android:hint="Nhập mật khẩu"
                 android:inputType="textPassword"
-                android:paddingHorizontal="12dp"
+                android:paddingHorizontal="14dp"
                 android:textColor="@color/text"
                 android:textColorHint="@color/muted"
                 android:textSize="14sp" />
@@ -135,65 +133,66 @@
                 android:layout_width="28dp"
                 android:layout_height="28dp"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="14dp"
+                android:indeterminateTint="@color/accent"
                 android:visibility="gone" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnDangNhap"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="16dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="18dp"
                 android:background="@drawable/bg_nut_chinh"
                 android:stateListAnimator="@null"
-                android:text="Đăng nhập vào hệ thống"
+                android:text="Đăng nhập"
                 android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="13.5sp"
+                android:textColor="@color/on_accent"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnMoDangKy"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_nut_phu"
                 android:stateListAnimator="@null"
-                android:text="Chưa có tài khoản? Đăng ký mới"
+                android:text="Tạo tài khoản mới"
                 android:textAllCaps="false"
                 android:textColor="@color/text"
-                android:textSize="13sp" />
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
-        <!-- Chọn nhanh 6 vai trò Demo -->
+        <!-- Chọn nhanh 6 vai trò mẫu -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:background="@drawable/bg_the_be_mat"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="18dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="monospace"
-                android:letterSpacing="0.08"
-                android:text="CHỌN NHANH TÀI KHOẢN DEMO (6 VAI TRÒ)"
-                android:textColor="@color/muted"
-                android:textSize="11sp" />
+                android:text="Tài khoản dùng thử"
+                android:textColor="@color/text"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Chạm vào một vai trò để điền tự động thông tin đăng nhập:"
+                android:layout_marginTop="3dp"
+                android:text="Chạm một vai trò để điền sẵn thông tin đăng nhập."
                 android:textColor="@color/muted"
                 android:textSize="12.5sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -202,15 +201,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_nhan_accent"
-                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_the_nhan_bam"
                     android:gravity="start|center_vertical"
-                    android:minHeight="52dp"
-                    android:paddingHorizontal="10dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:minHeight="54dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
-                    android:text="Học sinh\nhocsinh1@lms"
+                    android:text="Sinh viên\nhocsinh1@lms"
                     android:textColor="@color/accent"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -219,15 +218,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_nhan_info"
-                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_the_nhan_bam"
                     android:gravity="start|center_vertical"
-                    android:minHeight="52dp"
-                    android:paddingHorizontal="10dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:minHeight="54dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
-                    android:text="Giáo viên\ngiaovien1@lms"
+                    android:text="Giảng viên\ngiaovien1@lms"
                     android:textColor="@color/info"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -243,15 +242,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_nut_phu"
-                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_the_nhan_bam"
                     android:gravity="start|center_vertical"
-                    android:minHeight="52dp"
-                    android:paddingHorizontal="10dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:minHeight="54dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
                     android:text="Phụ huynh\nphuhuynh1@lms"
                     android:textColor="@color/text"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -260,15 +259,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_nut_phu"
-                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_the_nhan_bam"
                     android:gravity="start|center_vertical"
-                    android:minHeight="52dp"
-                    android:paddingHorizontal="10dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:minHeight="54dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
                     android:text="Giáo vụ\ngiaovu@lms"
                     android:textColor="@color/text"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -284,15 +283,15 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_nut_phu"
-                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_the_nhan_bam"
                     android:gravity="start|center_vertical"
-                    android:minHeight="52dp"
-                    android:paddingHorizontal="10dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:minHeight="54dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
                     android:text="Ban giám hiệu\nbangiamhieu@lms"
                     android:textColor="@color/text"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -301,48 +300,41 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_nut_phu"
-                    android:fontFamily="monospace"
+                    android:background="@drawable/bg_the_nhan_bam"
                     android:gravity="start|center_vertical"
-                    android:minHeight="52dp"
-                    android:paddingHorizontal="10dp"
+                    android:lineSpacingMultiplier="1.2"
+                    android:minHeight="54dp"
+                    android:paddingHorizontal="12dp"
                     android:paddingVertical="8dp"
                     android:text="Quản trị viên\nadmin@lms"
                     android:textColor="@color/text"
-                    android:textSize="11.5sp"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
         <!-- Chân trang học vụ -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="18dp"
-            android:background="@color/border" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
             android:orientation="horizontal">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="monospace"
-                android:text="TRƯỜNG ĐH NGUYỄN TRÃI"
+                android:text="Trường Đại học Nguyễn Trãi"
                 android:textColor="@color/muted"
-                android:textSize="10.5sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="monospace"
-                android:text="K23CNT1 · ĐỒ ÁN TỐT NGHIỆP"
+                android:text="K23CNT1"
                 android:textColor="@color/muted"
-                android:textSize="10.5sp" />
+                android:textSize="11.5sp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

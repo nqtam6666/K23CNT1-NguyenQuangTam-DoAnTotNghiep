@@ -1,39 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@color/phong_bg"
     android:orientation="vertical">
 
+    <!-- Thanh tiêu đề Phòng học trực tuyến (luôn tối cố định đồng bộ Web) -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:background="@color/surface"
+        android:layout_height="56dp"
+        android:background="@color/phong_surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="12dp">
+        android:paddingHorizontal="14dp">
 
         <ImageButton
             android:id="@+id/btnDongPhongWeb"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:background="@drawable/bg_nut_phu"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_nut_phong_toi"
             android:contentDescription="Đóng phòng"
             android:padding="8dp"
-            android:src="@drawable/ic_quay_lai" />
+            android:src="@drawable/ic_quay_lai"
+            app:tint="@color/phong_text" />
 
         <TextView
             android:id="@+id/tvTieuDePhongWeb"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="monospace"
             android:maxLines="1"
             android:text="Phòng học trực tuyến"
-            android:textColor="@color/text"
-            android:textSize="14sp"
+            android:textColor="@color/phong_text"
+            android:textSize="15sp"
             android:textStyle="bold" />
 
         <TextView
@@ -42,22 +45,23 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_nhan_accent"
             android:fontFamily="monospace"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="3dp"
-            android:text="TRỰC TUYẾN"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="4dp"
+            android:text="Trực tuyến"
             android:textColor="@color/accent"
-            android:textSize="10.5sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/border" />
+        android:background="@color/phong_border" />
 
     <WebView
         android:id="@+id/webViewPhongHoc"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_weight="1"
+        android:background="@color/phong_bg" />
 </LinearLayout>

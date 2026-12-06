@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg"
@@ -12,21 +13,24 @@
         android:background="@color/surface"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="12dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp">
 
         <ImageButton
             android:id="@+id/btnQuayLaiLop"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:background="@drawable/bg_nut_phu"
             android:contentDescription="Quay lại"
-            android:padding="8dp"
-            android:src="@drawable/ic_quay_lai" />
+            android:padding="9dp"
+            android:src="@drawable/ic_quay_lai"
+            app:tint="@color/text" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -37,18 +41,17 @@
                 android:fontFamily="monospace"
                 android:text="LHP-TOAN10-01"
                 android:textColor="@color/muted"
-                android:textSize="11sp" />
+                android:textSize="11.5sp" />
 
             <TextView
                 android:id="@+id/tvTenLopChiTiet"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"
-                android:fontFamily="monospace"
                 android:maxLines="1"
                 android:text="Chi tiết lớp học phần"
                 android:textColor="@color/text"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
 
@@ -58,8 +61,8 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_nhan_accent"
             android:fontFamily="monospace"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="5dp"
             android:text="MÃ: ------"
             android:textColor="@color/accent"
             android:textSize="11sp"
@@ -71,7 +74,7 @@
         android:layout_height="1dp"
         android:background="@color/border" />
 
-    <!-- Thanh 5 Tab chuyển phân hệ -->
+    <!-- Thanh 5 Tab phân hệ gọn gàng -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -82,8 +85,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:paddingHorizontal="12dp"
-            android:paddingVertical="8dp">
+            android:paddingHorizontal="14dp"
+            android:paddingVertical="10dp">
 
             <TextView
                 android:id="@+id/tabBangTin"
@@ -91,12 +94,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:background="@drawable/bg_nut_chinh"
-                android:fontFamily="monospace"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp"
-                android:text="1. Bảng tin"
-                android:textColor="@color/white"
-                android:textSize="12sp"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="Bảng tin"
+                android:textColor="@color/on_accent"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -105,12 +107,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:background="@drawable/bg_nut_phu"
-                android:fontFamily="monospace"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp"
-                android:text="2. Tài liệu"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="Tài liệu"
                 android:textColor="@color/text"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -119,12 +120,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:background="@drawable/bg_nut_phu"
-                android:fontFamily="monospace"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp"
-                android:text="3. Bài tập"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="Bài tập"
                 android:textColor="@color/text"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -133,12 +133,11 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:background="@drawable/bg_nut_phu"
-                android:fontFamily="monospace"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp"
-                android:text="4. Kiểm tra"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="Kiểm tra"
                 android:textColor="@color/text"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -146,12 +145,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_nut_phu"
-                android:fontFamily="monospace"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="7dp"
-                android:text="5. Sổ điểm"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="Sổ điểm"
                 android:textColor="@color/text"
-                android:textSize="12sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </HorizontalScrollView>
@@ -161,7 +159,7 @@
         android:layout_height="1dp"
         android:background="@color/border" />
 
-    <!-- Vùng cuộn hiển thị nội dung của Tab đang chọn -->
+    <!-- Vùng nội dung cuộn của Tab hiện tại -->
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/swipeChiTietLop"
         android:layout_width="match_parent"
@@ -171,6 +169,7 @@
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:clipToPadding="false"
             android:fillViewport="true">
 
             <LinearLayout
@@ -178,7 +177,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp" />
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="28dp" />
         </ScrollView>
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 </LinearLayout>

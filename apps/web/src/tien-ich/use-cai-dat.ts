@@ -197,11 +197,11 @@ export function useCaiDatHeThong() {
     }
   }, [urlFaviconTuCaiDat]);
 
-  const mauChuDao = layGiaTri('giao_dien.mau_chu_dao', '#059669');
+  const mauChuDao = layGiaTri('giao_dien.mau_chu_dao', '#0F766E');
   const mauBoiDen = layGiaTri('giao_dien.mau_boi_den_van_ban', 'dam');
   const coChuCoBan = layGiaTri('giao_dien.co_chu_co_ban_px', '14');
   const matDoHienThi = layGiaTri('giao_dien.mat_do_hien_thi', 'chuan');
-  const doBoGoc = layGiaTri('giao_dien.do_bo_goc_px', '4');
+  const doBoGoc = layGiaTri('giao_dien.do_bo_goc_px', '8');
   const hienThiTienTrinh = layGiaTri('giao_dien.hien_thi_thanh_tien_trinh_chuyen_trang', 'true');
   const cheDoSangToiMacDinh = layGiaTri('giao_dien.che_do_sang_toi_mac_dinh', 'sang');
   const choPhepDoiCheDo = layGiaTri('giao_dien.cho_phep_doi_che_do_sang_toi', 'true');

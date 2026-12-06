@@ -1,0 +1,46 @@
+name: CI - Kiem thu va Kiem tra kieu
+
+on:
+  push:
+    branches: [main, 'giai-doan-*']
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck-and-test:
+    name: Typecheck & Unit/Permission Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai dat pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.5.2
+
+      - name: Cai dat Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Cai dat goi phu thuoc
+        run: pnpm install --frozen-lockfile
+
+      - name: Bien dich goi dung chung (@lms/chung)
+        run: pnpm --filter @lms/chung build
+
+      - name: Sinh Prisma Client
+        run: pnpm prisma:sinh
+
+      - name: Kiem tra kieu TypeScript toan monorepo
+        run: pnpm typecheck
+
+      - name: Chay kiem thu Backend (Jest & Supertest)
+        run: pnpm --filter @lms/api test -- --ci

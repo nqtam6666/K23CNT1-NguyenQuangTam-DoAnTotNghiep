@@ -155,9 +155,12 @@ pnpm --filter @lms/web dev:watch
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
-| **Quản trị viên** | `quantri@lms.edu.vn` | `MatKhau@123` |
-| **Giảng viên** | `gv.nguyenvana@lms.edu.vn` | `MatKhau@123` |
-| **Sinh viên** | `hs.tranvanb@lms.edu.vn` | `MatKhau@123` |
+| **Quản trị viên** | `admin@lms.edu.vn` | `MatKhau@123` |
+| **Ban giám hiệu** | `bangiamhieu@lms.edu.vn` | `MatKhau@123` |
+| **Giáo vụ** | `giaovu@lms.edu.vn` | `MatKhau@123` |
+| **Giảng viên** | `giaovien1@lms.edu.vn` | `MatKhau@123` |
+| **Sinh viên** | `hocsinh1@lms.edu.vn` | `MatKhau@123` |
+| **Phụ huynh** | `phuhuynh1@lms.edu.vn` | `MatKhau@123` |
 
 ---
 

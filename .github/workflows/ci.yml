@@ -46,4 +46,4 @@ jobs:
         run: pnpm typecheck
 
       - name: Chay kiem thu Backend (Jest & Supertest)
-        run: pnpm --filter @lms/api test -- --ci --runInBand --forceExit
+        run: pnpm --filter @lms/api exec jest --ci --runInBand --forceExit

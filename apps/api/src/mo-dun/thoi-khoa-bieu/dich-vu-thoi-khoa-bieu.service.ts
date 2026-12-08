@@ -12,9 +12,16 @@ import {
   CapNhatThoiKhoaBieuInput,
   TaoBuoiHocInput,
   CapNhatBuoiHocInput,
+  SinhLichBuoiHocInput,
+  NhacTietGpsInput,
   VaiTro,
   PayloadJwt,
 } from '@lms/chung';
+import { sinhDanhSachBuoiHocTheoTinChi } from './tien-ich-sinh-lich';
+import {
+  tinhKhoangCachHaversineMet,
+  uocTinhThoiGianDiChuyenPhut,
+} from '../phong-hoc-truc-tuyen/tien-ich-gps-qr';
 
 @Injectable()
 export class DichVuThoiKhoaBieuService {
@@ -313,5 +320,246 @@ export class DichVuThoiKhoaBieuService {
       },
       orderBy: [{ thuTrongTuan: 'asc' }, { tietBatDau: 'asc' }],
     });
+  }
+
+  // ==========================================
+  // TỰ SINH LỊCH BUỔI HỌC THEO TÍN CHỈ (3 TÍN = 45 GIỜ, 10-11 BUỔI, 1-2 BUỔI/TUẦN)
+  // ==========================================
+
+  async sinhBuoiHocTheoTinChi(idLopHocPhan: string, duLieu: SinhLichBuoiHocInput) {
+    const lop = await this.prisma.lopHocPhan.findUnique({
+      where: { id: idLopHocPhan },
+      include: { monHoc: true },
+    });
+    if (!lop) {
+      throw new NotFoundException('Không tìm thấy lớp học phần');
+    }
+
+    const danhSachDuKien = sinhDanhSachBuoiHocTheoTinChi(duLieu, lop.tenLopHocPhan);
+    if (danhSachDuKien.length === 0) {
+      throw new BadRequestException('Không thể sinh buổi học từ cấu hình ngày và thứ đã chọn');
+    }
+
+    if (duLieu.xoaLichCuChuaDienRa) {
+      await this.prisma.buoiHoc.deleteMany({
+        where: {
+          idLopHocPhan,
+          trangThai: 'CHUA_BAT_DAU',
+        },
+      });
+    }
+
+    // Cập nhật thông số tín chỉ/tổng giờ lên Lớp học phần
+    await this.prisma.lopHocPhan.update({
+      where: { id: idLopHocPhan },
+      data: {
+        tongSoGio: duLieu.tongSoGio,
+        soBuoiDuKien: duLieu.soBuoiDuKien,
+        soBuoiMoiTuan: duLieu.soBuoiMoiTuan,
+        ngayBatDau: new Date(duLieu.ngayBatDau),
+      },
+    });
+
+    const duLieuTao = danhSachDuKien.map((b) => ({
+      idLopHocPhan,
+      chuDe: b.chuDe,
+      thoiGianBD: b.thoiGianBD,
+      thoiGianKT: b.thoiGianKT,
+      viDoPhong: duLieu.viDoPhong ?? null,
+      kinhDoPhong: duLieu.kinhDoPhong ?? null,
+      banKinhMet: duLieu.banKinhMet ?? 100,
+    }));
+
+    const ketQua = await this.prisma.buoiHoc.createMany({
+      data: duLieuTao,
+    });
+
+    return {
+      soLuongDaTao: ketQua.count,
+      tongSoGio: duLieu.tongSoGio,
+      soBuoiDuKien: duLieu.soBuoiDuKien,
+      soBuoiMoiTuan: duLieu.soBuoiMoiTuan,
+      lichDuKien: danhSachDuKien,
+      thongDiep: `Đã tự động sinh ${ketQua.count} buổi học (${duLieu.tongSoGio} giờ, ${duLieu.soBuoiMoiTuan} buổi/tuần) cho lớp ${lop.tenLopHocPhan}.`,
+    };
+  }
+
+  // ==========================================
+  // XEM DANH SÁCH BUỔI HỌC CÁ NHÂN (CHẾ ĐỘ THEO BUỔI / CLASSROOM)
+  // ==========================================
+
+  private async layDanhSachIdLopCuaNguoiDung(nguoiDung: PayloadJwt): Promise<string[] | null> {
+    if (
+      nguoiDung.vaiTro === VaiTro.QUAN_TRI_VIEN ||
+      nguoiDung.vaiTro === VaiTro.BAN_GIAM_HIEU ||
+      nguoiDung.vaiTro === VaiTro.GIAO_VU
+    ) {
+      return null; // Xem toàn bộ
+    }
+
+    const tapId = new Set<string>();
+
+    // Các lớp tham gia với tư cách Trợ giảng / Mentor
+    const troGiang = await this.prisma.thanhVienGiangDay.findMany({
+      where: { idNguoiDung: nguoiDung.sub },
+      select: { idLopHocPhan: true },
+    });
+    troGiang.forEach((t) => tapId.add(t.idLopHocPhan));
+
+    if (nguoiDung.vaiTro === VaiTro.GIAO_VIEN) {
+      const hoSo = await this.prisma.hoSoGiaoVien.findUnique({
+        where: { idNguoiDung: nguoiDung.sub },
+      });
+      if (hoSo) {
+        const lops = await this.prisma.lopHocPhan.findMany({
+          where: { idGiaoVien: hoSo.id },
+          select: { id: true },
+        });
+        lops.forEach((l) => tapId.add(l.id));
+      }
+    } else if (nguoiDung.vaiTro === VaiTro.HOC_SINH) {
+      const hoSo = await this.prisma.hoSoHocSinh.findUnique({
+        where: { idNguoiDung: nguoiDung.sub },
+      });
+      if (hoSo) {
+        const ghiDanhs = await this.prisma.ghiDanh.findMany({
+          where: { idHocSinh: hoSo.id },
+          select: { idLopHocPhan: true },
+        });
+        ghiDanhs.forEach((g) => tapId.add(g.idLopHocPhan));
+      }
+    } else if (nguoiDung.vaiTro === VaiTro.PHU_HUYNH) {
+      const lienKet = await this.prisma.phuHuynhHocSinh.findMany({
+        where: { idPhuHuynh: nguoiDung.sub },
+        select: { idHocSinh: true },
+      });
+      const idCons = lienKet.map((lk) => lk.idHocSinh);
+      if (idCons.length > 0) {
+        const ghiDanhs = await this.prisma.ghiDanh.findMany({
+          where: { idHocSinh: { in: idCons } },
+          select: { idLopHocPhan: true },
+        });
+        ghiDanhs.forEach((g) => tapId.add(g.idLopHocPhan));
+      }
+    }
+
+    return Array.from(tapId);
+  }
+
+  async layDanhSachBuoiHocCaNhan(nguoiDung: PayloadJwt, tuNgay?: string, denNgay?: string) {
+    const danhSachIdLop = await this.layDanhSachIdLopCuaNguoiDung(nguoiDung);
+    if (danhSachIdLop && danhSachIdLop.length === 0) return [];
+
+    return this.prisma.buoiHoc.findMany({
+      where: {
+        idLopHocPhan: danhSachIdLop ? { in: danhSachIdLop } : undefined,
+        thoiGianBD: {
+          gte: tuNgay ? new Date(tuNgay) : undefined,
+          lte: denNgay ? new Date(denNgay) : undefined,
+        },
+      },
+      include: {
+        lopHocPhan: {
+          include: {
+            monHoc: true,
+            giaoVien: { include: { nguoiDung: { select: { hoTen: true, email: true } } } },
+          },
+        },
+      },
+      orderBy: { thoiGianBD: 'asc' },
+      take: 100,
+    });
+  }
+
+  // ==========================================
+  // GÓI C: THÔNG BÁO NHẮC TIẾT HỌC THÔNG MINH THEO GPS
+  // ==========================================
+
+  async kiemTraNhacTietTheoGps(nguoiDung: PayloadJwt, duLieu: NhacTietGpsInput) {
+    const danhSachIdLop = await this.layDanhSachIdLopCuaNguoiDung(nguoiDung);
+    if (danhSachIdLop && danhSachIdLop.length === 0) {
+      return { danhSachNhacNho: [], thoiDiemKiemTra: new Date().toISOString() };
+    }
+
+    const bayGio = new Date();
+    const sau120Phut = new Date(bayGio.getTime() + 120 * 60 * 1000);
+
+    const cacBuoiSapToi = await this.prisma.buoiHoc.findMany({
+      where: {
+        idLopHocPhan: danhSachIdLop ? { in: danhSachIdLop } : undefined,
+        trangThai: { in: ['CHUA_BAT_DAU', 'DANG_DIEN_RA'] },
+        thoiGianBD: {
+          gte: new Date(bayGio.getTime() - 30 * 60 * 1000),
+          lte: sau120Phut,
+        },
+      },
+      include: {
+        lopHocPhan: {
+          include: {
+            monHoc: true,
+            cacThoiKhoaBieu: { take: 1 },
+          },
+        },
+      },
+      orderBy: { thoiGianBD: 'asc' },
+    });
+
+    const danhSachNhacNho = cacBuoiSapToi.map((buoi) => {
+      const tkb = buoi.lopHocPhan.cacThoiKhoaBieu[0];
+      const viDoPhong = buoi.viDoPhong ?? tkb?.viDo ?? null;
+      const kinhDoPhong = buoi.kinhDoPhong ?? tkb?.kinhDo ?? null;
+      const banKinhMet = buoi.banKinhMet ?? tkb?.banKinhMet ?? 100;
+
+      const conLaiPhut = Math.round((buoi.thoiGianBD.getTime() - bayGio.getTime()) / 60000);
+      let khoangCachMet: number | null = null;
+      let thoiGianDiChuyenPhut: number | null = null;
+      let mucDo: 'DA_DEN_LOP' | 'NEN_XUAT_PHAT_NGAY' | 'SAP_DEN_GIO' = 'SAP_DEN_GIO';
+      let thongDiep = `Buổi học ${buoi.lopHocPhan.tenLopHocPhan} bắt đầu sau ${Math.max(0, conLaiPhut)} phút.`;
+
+      if (viDoPhong != null && kinhDoPhong != null) {
+        khoangCachMet = tinhKhoangCachHaversineMet(
+          duLieu.viDo,
+          duLieu.kinhDo,
+          viDoPhong,
+          kinhDoPhong,
+        );
+        thoiGianDiChuyenPhut = uocTinhThoiGianDiChuyenPhut(
+          khoangCachMet,
+          duLieu.tocDoDiChuyenKmh,
+        );
+
+        if (khoangCachMet <= banKinhMet) {
+          mucDo = 'DA_DEN_LOP';
+          thongDiep = `Bạn đã ở trong khuôn viên phòng học (${Math.round(khoangCachMet)}m). Sẵn sàng điểm danh lớp ${buoi.lopHocPhan.tenLopHocPhan}.`;
+        } else if (conLaiPhut <= thoiGianDiChuyenPhut + 10) {
+          mucDo = 'NEN_XUAT_PHAT_NGAY';
+          const km = (khoangCachMet / 1000).toFixed(1);
+          thongDiep = `Bạn cách phòng học ${km} km (~${thoiGianDiChuyenPhut} phút di chuyển). Tiết ${buoi.lopHocPhan.tenLopHocPhan} bắt đầu sau ${Math.max(0, conLaiPhut)} phút — nên xuất phát ngay.`;
+        } else {
+          const km = (khoangCachMet / 1000).toFixed(1);
+          thongDiep = `Bạn cách phòng học ${km} km (~${thoiGianDiChuyenPhut} phút đi). Buổi học ${buoi.lopHocPhan.tenLopHocPhan} bắt đầu sau ${conLaiPhut} phút.`;
+        }
+      }
+
+      return {
+        idBuoiHoc: buoi.id,
+        idLopHocPhan: buoi.idLopHocPhan,
+        tenLopHocPhan: buoi.lopHocPhan.tenLopHocPhan,
+        chuDe: buoi.chuDe,
+        thoiGianBD: buoi.thoiGianBD,
+        trangThai: buoi.trangThai,
+        conLaiPhut,
+        khoangCachMet,
+        thoiGianDiChuyenPhut,
+        mucDo,
+        thongDiep,
+      };
+    });
+
+    return {
+      thoiDiemKiemTra: bayGio.toISOString(),
+      soLuongSapToi: danhSachNhacNho.length,
+      danhSachNhacNho,
+    };
   }
 }

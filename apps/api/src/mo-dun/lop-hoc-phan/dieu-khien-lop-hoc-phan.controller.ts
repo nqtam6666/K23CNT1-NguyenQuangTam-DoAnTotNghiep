@@ -33,6 +33,8 @@ import {
   GhiDanhNhieuHocSinhInput,
   ghiDanhTheoLopHanhChinhSchema,
   GhiDanhTheoLopHanhChinhInput,
+  themThanhVienGiangDaySchema,
+  ThemThanhVienGiangDayInput,
 } from '@lms/chung';
 import { z } from 'zod';
 
@@ -163,5 +165,38 @@ export class DieuKhienLopHocPhanController {
     @Param('idHocSinh', ParseUUIDPipe) idHocSinh: string,
   ) {
     return this.dichVuLopHocPhan.xoaGhiDanh(id, idHocSinh);
+  }
+
+  // ==========================================
+  // ĐỘI NGŨ GIẢNG DẠY (TRỢ GIẢNG / MENTOR)
+  // ==========================================
+
+  @Get(':id/thanh-vien-giang-day')
+  @ApiOperation({ summary: 'Xem danh sách giảng viên chính, trợ giảng và mentor của lớp' })
+  @KiemTraQuyen(HanhDong.Doc, DoiTuong.LopHocPhan)
+  async layDanhSachThanhVienGiangDay(@Param('id', ParseUUIDPipe) id: string) {
+    return this.dichVuLopHocPhan.layDanhSachThanhVienGiangDay(id);
+  }
+
+  @Post(':id/thanh-vien-giang-day')
+  @ApiOperation({ summary: 'Thêm Trợ giảng hoặc Mentor hỗ trợ lớp học phần' })
+  @KiemTraQuyen(HanhDong.Sua, DoiTuong.LopHocPhan)
+  async themThanhVienGiangDay(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body(new ZodValidationPipe(themThanhVienGiangDaySchema)) duLieu: ThemThanhVienGiangDayInput,
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+  ) {
+    return this.dichVuLopHocPhan.themThanhVienGiangDay(id, duLieu, nguoiDung);
+  }
+
+  @Delete(':id/thanh-vien-giang-day/:idNguoiDung')
+  @ApiOperation({ summary: 'Gỡ Trợ giảng hoặc Mentor khỏi lớp học phần' })
+  @KiemTraQuyen(HanhDong.Sua, DoiTuong.LopHocPhan)
+  async xoaThanhVienGiangDay(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('idNguoiDung', ParseUUIDPipe) idNguoiDung: string,
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+  ) {
+    return this.dichVuLopHocPhan.xoaThanhVienGiangDay(id, idNguoiDung, nguoiDung);
   }
 }

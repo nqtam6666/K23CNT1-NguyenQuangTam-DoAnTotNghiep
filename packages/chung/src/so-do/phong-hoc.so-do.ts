@@ -112,3 +112,29 @@ export const diemDanhKhuonMatLopSchema = z.object({
 
 export type DiemDanhKhuonMatLopInput = z.infer<typeof diemDanhKhuonMatLopSchema>;
 
+// ==========================================
+// ĐIỂM DANH QR ĐỘNG + GPS + CHỐNG GIAN LẬN
+// ==========================================
+
+export const batTatDiemDanhQrSchema = z.object({
+  batDiemDanhQr: z.boolean(),
+  yeuCauGps: z.boolean().default(true),
+  viDoPhong: z.number().finite().min(-90).max(90).optional().nullable(),
+  kinhDoPhong: z.number().finite().min(-180).max(180).optional().nullable(),
+  banKinhMet: z.number().int().min(20, 'Bán kính tối thiểu 20m').max(500, 'Bán kính tối đa 500m').default(100),
+});
+
+export type BatTatDiemDanhQrInput = z.infer<typeof batTatDiemDanhQrSchema>;
+
+export const diemDanhQrGpsSchema = z.object({
+  maQr: z.string().trim().min(10, 'Mã QR không hợp lệ').max(500),
+  maThietBi: z.string().trim().min(4, 'Thiếu định danh thiết bị').max(128),
+  viDo: z.number().finite().min(-90).max(90).optional(),
+  kinhDo: z.number().finite().min(-180).max(180).optional(),
+  doChinhXacGps: z.number().finite().min(0).max(10000).optional(),
+  laViTriGia: z.boolean().default(false),
+});
+
+export type DiemDanhQrGpsInput = z.infer<typeof diemDanhQrGpsSchema>;
+
+

@@ -29,6 +29,10 @@ import {
   TaoBuoiHocInput,
   capNhatBuoiHocSchema,
   CapNhatBuoiHocInput,
+  sinhLichBuoiHocSchema,
+  SinhLichBuoiHocInput,
+  nhacTietGpsSchema,
+  NhacTietGpsInput,
 } from '@lms/chung';
 
 @ApiTags('Quản lý Thời khóa biểu & Buổi học')
@@ -50,6 +54,27 @@ export class DieuKhienThoiKhoaBieuController {
     @Query('idHocKy') idHocKy?: string,
   ) {
     return this.dichVuThoiKhoaBieu.layThoiKhoaBieuCaNhan(nguoiDung, idHocKy);
+  }
+
+  @Get('buoi-hoc-ca-nhan')
+  @ApiOperation({ summary: 'Xem danh sách lịch học theo từng buổi (kiểu Classroom)' })
+  @KiemTraQuyen(HanhDong.Doc, DoiTuong.BuoiHoc)
+  async layDanhSachBuoiHocCaNhan(
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+    @Query('tuNgay') tuNgay?: string,
+    @Query('denNgay') denNgay?: string,
+  ) {
+    return this.dichVuThoiKhoaBieu.layDanhSachBuoiHocCaNhan(nguoiDung, tuNgay, denNgay);
+  }
+
+  @Post('nhac-tiet-gps')
+  @ApiOperation({ summary: 'Tính toán thông báo nhắc tiết học sắp diễn ra theo vị trí GPS' })
+  @KiemTraQuyen(HanhDong.Doc, DoiTuong.BuoiHoc)
+  async kiemTraNhacTietTheoGps(
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+    @Body(new ZodValidationPipe(nhacTietGpsSchema)) duLieu: NhacTietGpsInput,
+  ) {
+    return this.dichVuThoiKhoaBieu.kiemTraNhacTietTheoGps(nguoiDung, duLieu);
   }
 
   // ==========================================
@@ -99,6 +124,18 @@ export class DieuKhienThoiKhoaBieuController {
   @KiemTraQuyen(HanhDong.Tao, DoiTuong.BuoiHoc)
   async sinhBuoiHocTheoThoiKhoaBieu(@Param('idLopHocPhan', ParseUUIDPipe) idLopHocPhan: string) {
     return this.dichVuThoiKhoaBieu.sinhBuoiHocTheoThoiKhoaBieu(idLopHocPhan);
+  }
+
+  @Post('lop/:idLopHocPhan/sinh-buoi-hoc-tin-chi')
+  @ApiOperation({
+    summary: 'Tự động sinh chuỗi buổi học theo tín chỉ (VD: 3 tín = 45 giờ, 10-11 buổi, 1-2 buổi/tuần)',
+  })
+  @KiemTraQuyen(HanhDong.Tao, DoiTuong.BuoiHoc)
+  async sinhBuoiHocTheoTinChi(
+    @Param('idLopHocPhan', ParseUUIDPipe) idLopHocPhan: string,
+    @Body(new ZodValidationPipe(sinhLichBuoiHocSchema)) duLieu: SinhLichBuoiHocInput,
+  ) {
+    return this.dichVuThoiKhoaBieu.sinhBuoiHocTheoTinChi(idLopHocPhan, duLieu);
   }
 
   // ==========================================

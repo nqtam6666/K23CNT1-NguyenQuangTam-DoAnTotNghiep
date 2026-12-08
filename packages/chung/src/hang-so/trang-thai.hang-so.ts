@@ -13,6 +13,7 @@ export enum TrangThaiDiemDanh {
 export enum PhuongThucDiemDanh {
   THU_CONG = 'THU_CONG',
   MA_PIN = 'MA_PIN',
+  MA_QR = 'MA_QR',
   TRUC_TUYEN = 'TRUC_TUYEN',
   KHUON_MAT = 'KHUON_MAT',
   DON_XIN_NGHI = 'DON_XIN_NGHI',
@@ -37,6 +38,13 @@ export enum LoaiBanNhapAI {
   NHAN_XET = 'NHAN_XET',
   BAI_TAP = 'BAI_TAP',
   TOM_TAT = 'TOM_TAT',
+  CHAM_BAI = 'CHAM_BAI',
+}
+
+export enum VaiTroTrongLop {
+  GIANG_VIEN_CHINH = 'GIANG_VIEN_CHINH',
+  TRO_GIANG = 'TRO_GIANG',
+  MENTOR = 'MENTOR',
 }
 
 export enum TrangThaiBanNhapAI {

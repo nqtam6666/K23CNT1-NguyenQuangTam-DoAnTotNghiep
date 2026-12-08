@@ -44,6 +44,10 @@ import {
   DiemDanhKhuonMatInput,
   diemDanhKhuonMatLopSchema,
   DiemDanhKhuonMatLopInput,
+  batTatDiemDanhQrSchema,
+  BatTatDiemDanhQrInput,
+  diemDanhQrGpsSchema,
+  DiemDanhQrGpsInput,
 } from '@lms/chung';
 
 @ApiTags('Phòng học trực tuyến & Điểm danh')
@@ -509,6 +513,71 @@ export class DieuKhienPhongHoc {
     return {
       thanhCong: true,
       thongDiep: `Đã điểm danh ${ketQua.soLuongCapNhat} học sinh bằng nhận diện khuôn mặt`,
+      duLieu: ketQua,
+    };
+  }
+
+  /**
+   * Giảng viên / Trợ giảng bật hoặc tắt phiên điểm danh QR động + GPS Geofencing
+   */
+  @Post('buoi-hoc/:idBuoiHoc/bat-tat-qr')
+  @ApiBearerAuth('JWT-auth')
+  @UseGuards(XacThucJwtGuard, PhanQuyenCaslGuard)
+  @KiemTraQuyen(HanhDong.DiemDanh, DoiTuong.BanGhiDiemDanh)
+  @ApiOperation({ summary: 'Bật/tắt điểm danh bằng mã QR xoay vòng 15s và định vị GPS phòng học' })
+  async batTatDiemDanhQr(
+    @Param('idBuoiHoc', ParseUUIDPipe) idBuoiHoc: string,
+    @Body(new ZodValidationPipe(batTatDiemDanhQrSchema)) duLieu: BatTatDiemDanhQrInput,
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+  ) {
+    const ketQua = await this.dichVuPhongHoc.batTatDiemDanhQr(idBuoiHoc, duLieu, nguoiDung);
+    return {
+      thanhCong: true,
+      thongDiep: duLieu.batDiemDanhQr
+        ? 'Đã bật điểm danh QR động (tự đổi mỗi 15 giây) và mở buổi học'
+        : 'Đã tắt phiên điểm danh QR động',
+      duLieu: ketQua,
+    };
+  }
+
+  /**
+   * Giảng viên / Trợ giảng lấy mã QR động hiện tại để chiếu trên màn hình lớp
+   */
+  @Get('buoi-hoc/:idBuoiHoc/ma-qr-dong')
+  @ApiBearerAuth('JWT-auth')
+  @UseGuards(XacThucJwtGuard, PhanQuyenCaslGuard)
+  @KiemTraQuyen(HanhDong.DiemDanh, DoiTuong.BanGhiDiemDanh)
+  @ApiOperation({ summary: 'Lấy mã QR động hiện tại (hiệu lực 15 giây) cho màn hình giảng viên' })
+  async layMaQrDong(
+    @Param('idBuoiHoc', ParseUUIDPipe) idBuoiHoc: string,
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+  ) {
+    const ketQua = await this.dichVuPhongHoc.layMaQrDong(idBuoiHoc, nguoiDung);
+    return {
+      thanhCong: true,
+      duLieu: ketQua,
+    };
+  }
+
+  /**
+   * Sinh viên quét mã QR động + gửi tọa độ GPS + mã thiết bị để tự điểm danh
+   */
+  @Post('buoi-hoc/:idBuoiHoc/diem-danh-qr')
+  @ApiBearerAuth('JWT-auth')
+  @UseGuards(XacThucJwtGuard, PhanQuyenCaslGuard)
+  @KiemTraQuyen(HanhDong.DiemDanh, DoiTuong.BanGhiDiemDanh)
+  @ApiOperation({ summary: 'Sinh viên tự điểm danh bằng QR động, GPS geofencing và kiểm tra thiết bị' })
+  async diemDanhBangQrGps(
+    @Param('idBuoiHoc', ParseUUIDPipe) idBuoiHoc: string,
+    @Body(new ZodValidationPipe(diemDanhQrGpsSchema)) duLieu: DiemDanhQrGpsInput,
+    @NguoiDungHienTai() nguoiDung: PayloadJwt,
+  ) {
+    const ketQua = await this.dichVuPhongHoc.diemDanhBangQrGps(idBuoiHoc, duLieu, nguoiDung);
+    return {
+      thanhCong: true,
+      thongDiep: ketQua.nghiVanGianLan
+        ? 'Đã ghi nhận điểm danh (có cảnh báo đổi thiết bị gửi giảng viên xác minh)'
+        : 'Điểm danh bằng QR & GPS thành công',
       duLieu: ketQua,
     };
   }

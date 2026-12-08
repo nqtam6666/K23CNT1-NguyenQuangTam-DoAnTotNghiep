@@ -13,6 +13,12 @@ import { KhoPhongHoc } from './kho-phong-hoc.repository';
 import { DichVuCaiDatService } from '../cai-dat/dich-vu-cai-dat.service';
 import { chuanHoaVectorKhuonMat, doiSoatVectorKhuonMat } from './tien-ich-khuon-mat';
 import {
+  kiemTraGpsDiemDanh,
+  sinhKhoaQrBiMat,
+  taoMaQrDong,
+  xacThucMaQrDong,
+} from './tien-ich-gps-qr';
+import {
   KetQuaTokenLiveKit,
   PayloadJwt,
   PhuongThucDiemDanh,
@@ -27,6 +33,8 @@ import {
   BatTatDiemDanhKhuonMatInput,
   DiemDanhKhuonMatInput,
   DiemDanhKhuonMatLopInput,
+  BatTatDiemDanhQrInput,
+  DiemDanhQrGpsInput,
   ThongKeChuyenCanLop,
   ChiTietChuyenCanHocSinh,
   HoSoKhuonMat,
@@ -1558,6 +1566,291 @@ export class DichVuPhongHoc {
       idBuoiHoc,
       soLuongCapNhat: daLuu.length,
       trangThaiApDung: trangThai,
+    };
+  }
+
+  // ==========================================
+  // ĐIỂM DANH QR ĐỘNG (15s) + GPS GEOFENCING + CHỐNG GIAN LẬN THIẾT BỊ
+  // ==========================================
+
+  private async kiemTraQuyenGiangDayLop(idLopHocPhan: string, nguoiDung: PayloadJwt): Promise<boolean> {
+    if (
+      nguoiDung.vaiTro === VaiTro.QUAN_TRI_VIEN ||
+      nguoiDung.vaiTro === VaiTro.GIAO_VU ||
+      nguoiDung.vaiTro === VaiTro.BAN_GIAM_HIEU
+    ) {
+      return true;
+    }
+    const idNguoiDung = this.layIdNguoiDung(nguoiDung);
+    const lop = await this.prisma.lopHocPhan.findUnique({
+      where: { id: idLopHocPhan },
+      include: { giaoVien: { select: { idNguoiDung: true } } },
+    });
+    if (lop?.giaoVien?.idNguoiDung === idNguoiDung) return true;
+
+    const thanhVien = await this.prisma.thanhVienGiangDay.findUnique({
+      where: {
+        idLopHocPhan_idNguoiDung: { idLopHocPhan, idNguoiDung },
+      },
+    });
+    return Boolean(thanhVien);
+  }
+
+  async batTatDiemDanhQr(
+    idBuoiHoc: string,
+    duLieu: BatTatDiemDanhQrInput,
+    nguoiDung: PayloadJwt,
+  ) {
+    const buoiHoc = await this.prisma.buoiHoc.findUnique({
+      where: { id: idBuoiHoc },
+      include: { lopHocPhan: { include: { cacThoiKhoaBieu: { take: 1 } } } },
+    });
+    if (!buoiHoc) {
+      throw new NotFoundException({ thanhCong: false, thongDiep: 'Không tìm thấy buổi học.' });
+    }
+
+    const coQuyen = await this.kiemTraQuyenGiangDayLop(buoiHoc.idLopHocPhan, nguoiDung);
+    if (!coQuyen) {
+      throw new ForbiddenException({
+        thanhCong: false,
+        thongDiep: 'Chỉ giảng viên chính, trợ giảng hoặc mentor của lớp mới được bật/tắt điểm danh QR.',
+      });
+    }
+
+    const tkb = buoiHoc.lopHocPhan.cacThoiKhoaBieu[0];
+    const khoaBiMat = duLieu.batDiemDanhQr
+      ? buoiHoc.khoaQrBiMat || sinhKhoaQrBiMat()
+      : buoiHoc.khoaQrBiMat;
+
+    const capNhat = await this.prisma.buoiHoc.update({
+      where: { id: idBuoiHoc },
+      data: {
+        batDiemDanhQr: duLieu.batDiemDanhQr,
+        khoaQrBiMat: khoaBiMat,
+        yeuCauGps: duLieu.yeuCauGps,
+        viDoPhong: duLieu.viDoPhong !== undefined ? duLieu.viDoPhong : (buoiHoc.viDoPhong ?? tkb?.viDo ?? null),
+        kinhDoPhong: duLieu.kinhDoPhong !== undefined ? duLieu.kinhDoPhong : (buoiHoc.kinhDoPhong ?? tkb?.kinhDo ?? null),
+        banKinhMet: duLieu.banKinhMet ?? buoiHoc.banKinhMet ?? 100,
+        // Khi giảng viên bật điểm danh QR -> đánh dấu buổi học đang diễn ra (GV đã vào lớp)
+        trangThai:
+          duLieu.batDiemDanhQr && buoiHoc.trangThai === TrangThaiBuoiHoc.CHUA_BAT_DAU
+            ? TrangThaiBuoiHoc.DANG_DIEN_RA
+            : buoiHoc.trangThai,
+      },
+    });
+
+    const maQrHienTai =
+      capNhat.batDiemDanhQr && capNhat.khoaQrBiMat
+        ? taoMaQrDong(idBuoiHoc, capNhat.khoaQrBiMat)
+        : null;
+
+    return {
+      idBuoiHoc: capNhat.id,
+      batDiemDanhQr: capNhat.batDiemDanhQr,
+      trangThai: capNhat.trangThai,
+      yeuCauGps: capNhat.yeuCauGps,
+      viDoPhong: capNhat.viDoPhong,
+      kinhDoPhong: capNhat.kinhDoPhong,
+      banKinhMet: capNhat.banKinhMet,
+      maQrHienTai,
+    };
+  }
+
+  async layMaQrDong(idBuoiHoc: string, nguoiDung: PayloadJwt) {
+    const buoiHoc = await this.prisma.buoiHoc.findUnique({
+      where: { id: idBuoiHoc },
+    });
+    if (!buoiHoc) {
+      throw new NotFoundException({ thanhCong: false, thongDiep: 'Không tìm thấy buổi học.' });
+    }
+
+    const coQuyen = await this.kiemTraQuyenGiangDayLop(buoiHoc.idLopHocPhan, nguoiDung);
+    if (!coQuyen) {
+      throw new ForbiddenException({
+        thanhCong: false,
+        thongDiep: 'Bạn không có quyền xem mã QR điểm danh của buổi học này.',
+      });
+    }
+
+    if (!buoiHoc.batDiemDanhQr || !buoiHoc.khoaQrBiMat) {
+      throw new BadRequestException({
+        thanhCong: false,
+        thongDiep: 'Phiên điểm danh QR chưa được bật cho buổi học này.',
+      });
+    }
+
+    return {
+      idBuoiHoc,
+      ...taoMaQrDong(idBuoiHoc, buoiHoc.khoaQrBiMat),
+      yeuCauGps: buoiHoc.yeuCauGps,
+      banKinhMet: buoiHoc.banKinhMet,
+    };
+  }
+
+  async diemDanhBangQrGps(
+    idBuoiHoc: string,
+    duLieu: DiemDanhQrGpsInput,
+    nguoiDung: PayloadJwt,
+  ) {
+    const idNguoiDung = this.layIdNguoiDung(nguoiDung);
+    const buoiHoc = await this.prisma.buoiHoc.findUnique({
+      where: { id: idBuoiHoc },
+    });
+    if (!buoiHoc) {
+      throw new NotFoundException({ thanhCong: false, thongDiep: 'Không tìm thấy buổi học.' });
+    }
+
+    // 1. Giảng viên phải vào lớp (mở buổi học) mới được điểm danh
+    if (buoiHoc.trangThai !== TrangThaiBuoiHoc.DANG_DIEN_RA) {
+      throw new BadRequestException({
+        thanhCong: false,
+        thongDiep: 'Giảng viên chưa bắt đầu buổi học. Chỉ có thể điểm danh khi lớp đang diễn ra.',
+      });
+    }
+
+    if (!buoiHoc.batDiemDanhQr || !buoiHoc.khoaQrBiMat) {
+      throw new BadRequestException({
+        thanhCong: false,
+        thongDiep: 'Giảng viên chưa mở chế độ điểm danh tự động bằng QR Code.',
+      });
+    }
+
+    // 2. Xác thực mã QR xoay vòng 15 giây
+    const kqQr = xacThucMaQrDong(duLieu.maQr, idBuoiHoc, buoiHoc.khoaQrBiMat);
+    if (!kqQr.hopLe) {
+      throw new BadRequestException({
+        thanhCong: false,
+        thongDiep: kqQr.lyDo || 'Mã QR không hợp lệ hoặc đã hết hạn.',
+      });
+    }
+
+    // 3. Kiểm tra hồ sơ học sinh và ghi danh
+    const hoSoHocSinh = await this.prisma.hoSoHocSinh.findUnique({
+      where: { idNguoiDung },
+    });
+    if (!hoSoHocSinh) {
+      throw new ForbiddenException({
+        thanhCong: false,
+        thongDiep: 'Chỉ tài khoản sinh viên/học sinh mới có thể tự điểm danh.',
+      });
+    }
+
+    const daGhiDanh = await this.prisma.ghiDanh.findUnique({
+      where: {
+        idLopHocPhan_idHocSinh: {
+          idLopHocPhan: buoiHoc.idLopHocPhan,
+          idHocSinh: hoSoHocSinh.id,
+        },
+      },
+    });
+    if (!daGhiDanh) {
+      throw new ForbiddenException({
+        thanhCong: false,
+        thongDiep: 'Bạn không thuộc danh sách ghi danh của lớp học phần này.',
+      });
+    }
+
+    // 4. Kiểm tra GPS Geofencing & chống Fake GPS
+    const kqGps = kiemTraGpsDiemDanh({
+      yeuCauGps: buoiHoc.yeuCauGps,
+      viDo: duLieu.viDo,
+      kinhDo: duLieu.kinhDo,
+      viDoPhong: buoiHoc.viDoPhong,
+      kinhDoPhong: buoiHoc.kinhDoPhong,
+      banKinhMet: buoiHoc.banKinhMet,
+      doChinhXacGps: duLieu.doChinhXacGps,
+      laViTriGia: duLieu.laViTriGia,
+    });
+    if (!kqGps.hopLe) {
+      throw new BadRequestException({
+        thanhCong: false,
+        thongDiep: kqGps.lyDo || 'Không thỏa mãn điều kiện định vị GPS tại phòng học.',
+      });
+    }
+
+    // 5. Chống điểm danh hộ: 1 thiết bị chỉ được điểm danh cho tối đa 1 sinh viên trong cùng 1 buổi
+    const thietBiDaDung = await this.prisma.banGhiDiemDanh.findFirst({
+      where: {
+        idBuoiHoc,
+        maThietBi: duLieu.maThietBi,
+        idHocSinh: { not: hoSoHocSinh.id },
+      },
+    });
+    if (thietBiDaDung) {
+      throw new ForbiddenException({
+        thanhCong: false,
+        thongDiep:
+          'Thiết bị này đã được sử dụng để điểm danh cho một sinh viên khác trong buổi học này (chặn điểm danh hộ).',
+      });
+    }
+
+    // 6. Phát hiện 1 người dùng 2 thiết bị khác nhau so với các buổi trước -> gắn cờ cảnh báo cho GV
+    const banGhiTruoc = await this.prisma.banGhiDiemDanh.findFirst({
+      where: {
+        idHocSinh: hoSoHocSinh.id,
+        maThietBi: { not: null },
+        idBuoiHoc: { not: idBuoiHoc },
+      },
+      orderBy: { ngayDiemDanh: 'desc' },
+      select: { maThietBi: true },
+    });
+
+    const doiThietBi =
+      Boolean(banGhiTruoc?.maThietBi) && banGhiTruoc?.maThietBi !== duLieu.maThietBi;
+    const nghiVanGianLan = kqGps.nghiVanGianLan || doiThietBi;
+    const lyDoNghiVan = doiThietBi
+      ? 'Phát hiện đăng nhập điểm danh từ thiết bị khác với buổi học trước (1 tài khoản nhiều thiết bị)'
+      : null;
+
+    const { trangThai, phutTre } = this.tinhTrangThaiVaDiMuon(buoiHoc.thoiGianBD, 15);
+    const moTaKhoangCach =
+      kqGps.khoangCachMet != null ? `, cách lớp ${Math.round(kqGps.khoangCachMet)}m` : '';
+    const ghiChu =
+      trangThai === TrangThaiDiemDanh.DI_MUON
+        ? `Điểm danh QR động (muộn ${phutTre} phút${moTaKhoangCach})`
+        : `Điểm danh QR động${moTaKhoangCach}`;
+
+    const banGhi = await this.prisma.banGhiDiemDanh.upsert({
+      where: {
+        idBuoiHoc_idHocSinh: {
+          idBuoiHoc,
+          idHocSinh: hoSoHocSinh.id,
+        },
+      },
+      update: {
+        trangThai,
+        phuongThuc: PhuongThucDiemDanh.MA_QR,
+        maThietBi: duLieu.maThietBi,
+        viDo: duLieu.viDo ?? null,
+        kinhDo: duLieu.kinhDo ?? null,
+        khoangCachMet: kqGps.khoangCachMet,
+        doChinhXacGps: duLieu.doChinhXacGps ?? null,
+        nghiVanGianLan,
+        lyDoNghiVan,
+        ghiChu,
+        ngayDiemDanh: new Date(),
+      },
+      create: {
+        idBuoiHoc,
+        idHocSinh: hoSoHocSinh.id,
+        trangThai,
+        phuongThuc: PhuongThucDiemDanh.MA_QR,
+        maThietBi: duLieu.maThietBi,
+        viDo: duLieu.viDo ?? null,
+        kinhDo: duLieu.kinhDo ?? null,
+        khoangCachMet: kqGps.khoangCachMet,
+        doChinhXacGps: duLieu.doChinhXacGps ?? null,
+        nghiVanGianLan,
+        lyDoNghiVan,
+        ghiChu,
+      },
+    });
+
+    return {
+      banGhi,
+      khoangCachMet: kqGps.khoangCachMet,
+      nghiVanGianLan,
+      lyDoNghiVan,
     };
   }
 }

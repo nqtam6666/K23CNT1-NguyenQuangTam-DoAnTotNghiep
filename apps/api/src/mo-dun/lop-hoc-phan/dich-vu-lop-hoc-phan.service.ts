@@ -11,6 +11,7 @@ import {
   TaoLopHocPhanInput,
   CapNhatLopHocPhanInput,
   TruyVanLopHocPhanInput,
+  ThemThanhVienGiangDayInput,
   VaiTro,
   PayloadJwt,
 } from '@lms/chung';
@@ -252,5 +253,112 @@ export class DichVuLopHocPhanService {
       thongBao: `Tham gia lớp học phần ${lop.tenLopHocPhan} thành công`,
       lopHocPhan: lop,
     };
+  }
+
+  // ==========================================
+  // ĐỘI NGŨ GIẢNG DẠY (TRỢ GIẢNG / MENTOR)
+  // ==========================================
+
+  private async xacThucQuyenQuanLyDoiNgu(idLopHocPhan: string, nguoiDung: PayloadJwt) {
+    const lop = await this.prisma.lopHocPhan.findUnique({
+      where: { id: idLopHocPhan },
+      include: { giaoVien: { select: { idNguoiDung: true } } },
+    });
+    if (!lop) {
+      throw new NotFoundException('Không tìm thấy lớp học phần');
+    }
+    const laQuanTri =
+      nguoiDung.vaiTro === VaiTro.QUAN_TRI_VIEN ||
+      nguoiDung.vaiTro === VaiTro.GIAO_VU ||
+      nguoiDung.vaiTro === VaiTro.BAN_GIAM_HIEU;
+    const laGiaoVienChinh = lop.giaoVien?.idNguoiDung === nguoiDung.sub;
+    if (!laQuanTri && !laGiaoVienChinh) {
+      throw new ForbiddenException(
+        'Chỉ quản trị viên, giáo vụ hoặc giảng viên chính của lớp mới được quản lý trợ giảng/mentor',
+      );
+    }
+    return lop;
+  }
+
+  async layDanhSachThanhVienGiangDay(idLopHocPhan: string) {
+    const lop = await this.prisma.lopHocPhan.findUnique({
+      where: { id: idLopHocPhan },
+      include: {
+        giaoVien: {
+          include: { nguoiDung: { select: { id: true, hoTen: true, email: true, anhDaiDien: true, vaiTro: true } } },
+        },
+        thanhVienGiangDay: {
+          include: {
+            nguoiDung: { select: { id: true, hoTen: true, email: true, anhDaiDien: true, vaiTro: true } },
+          },
+          orderBy: { ngayThem: 'asc' },
+        },
+      },
+    });
+    if (!lop) {
+      throw new NotFoundException('Không tìm thấy lớp học phần');
+    }
+
+    return {
+      giangVienChinh: lop.giaoVien?.nguoiDung
+        ? { ...lop.giaoVien.nguoiDung, vaiTroLop: 'GIANG_VIEN_CHINH' }
+        : null,
+      thanhVienHoTro: lop.thanhVienGiangDay,
+    };
+  }
+
+  async themThanhVienGiangDay(
+    idLopHocPhan: string,
+    duLieu: ThemThanhVienGiangDayInput,
+    nguoiDung: PayloadJwt,
+  ) {
+    await this.xacThucQuyenQuanLyDoiNgu(idLopHocPhan, nguoiDung);
+
+    const nguoiDuocThem = await this.prisma.nguoiDung.findUnique({
+      where: { id: duLieu.idNguoiDung },
+      select: { id: true, hoTen: true, email: true, vaiTro: true },
+    });
+    if (!nguoiDuocThem) {
+      throw new NotFoundException('Không tìm thấy người dùng để thêm làm trợ giảng/mentor');
+    }
+
+    return this.prisma.thanhVienGiangDay.upsert({
+      where: {
+        idLopHocPhan_idNguoiDung: {
+          idLopHocPhan,
+          idNguoiDung: duLieu.idNguoiDung,
+        },
+      },
+      update: { vaiTroLop: duLieu.vaiTroLop },
+      create: {
+        idLopHocPhan,
+        idNguoiDung: duLieu.idNguoiDung,
+        vaiTroLop: duLieu.vaiTroLop,
+      },
+      include: {
+        nguoiDung: { select: { id: true, hoTen: true, email: true, anhDaiDien: true, vaiTro: true } },
+      },
+    });
+  }
+
+  async xoaThanhVienGiangDay(
+    idLopHocPhan: string,
+    idNguoiDung: string,
+    nguoiDung: PayloadJwt,
+  ) {
+    await this.xacThucQuyenQuanLyDoiNgu(idLopHocPhan, nguoiDung);
+
+    const tonTai = await this.prisma.thanhVienGiangDay.findUnique({
+      where: {
+        idLopHocPhan_idNguoiDung: { idLopHocPhan, idNguoiDung },
+      },
+    });
+    if (!tonTai) {
+      throw new NotFoundException('Thành viên này không có trong đội ngũ hỗ trợ của lớp');
+    }
+
+    return this.prisma.thanhVienGiangDay.delete({
+      where: { id: tonTai.id },
+    });
   }
 }

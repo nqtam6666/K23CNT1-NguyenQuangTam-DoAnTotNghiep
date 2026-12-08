@@ -1084,6 +1084,53 @@ export class DichVuTroLyAiService {
       uuDiem.push('Chấp hành nghiêm túc thời hạn nộp bài.');
     }
 
+    // Rà soát độ bám sát đề bài & đối chiếu nghi vấn sao chép với các bài nộp khác cùng bài tập
+    let nghiVanSaoChep = false;
+    if (noiDungBaiLam.length >= 40) {
+      const tuKhoaDe = (baiNop.baiTap.tieuDe + ' ' + (baiNop.baiTap.noiDung || ''))
+        .toLowerCase()
+        .split(/\s+/)
+        .filter((w) => w.length >= 4);
+      const baiLamLower = noiDungBaiLam.toLowerCase();
+      const soTuKhop = tuKhoaDe.filter((w) => baiLamLower.includes(w)).length;
+      if (tuKhoaDe.length >= 5 && soTuKhop / tuKhoaDe.length < 0.1) {
+        hanChe.push('Cảnh báo AI: Nội dung bài làm có ít từ khóa trùng khớp với yêu cầu đề bài (cần kiểm tra lạc đề).');
+        tyLeHoanThanh -= 0.15;
+      }
+
+      if (this.prisma.baiNop?.findMany) {
+        const cacBaiKhac = await this.prisma.baiNop.findMany({
+          where: {
+            idBaiTap: baiNop.idBaiTap,
+            id: { not: baiNop.id },
+            noiDung: { not: null },
+          },
+          select: { id: true, noiDung: true },
+          take: 30,
+        });
+        const tapTuBaiNay = new Set(baiLamLower.split(/\s+/).filter((w) => w.length >= 3));
+        for (const baiKhac of cacBaiKhac) {
+          const textKhac = (baiKhac.noiDung || '').trim().toLowerCase();
+          if (textKhac.length < 40) continue;
+          const tapTuKhac = new Set(textKhac.split(/\s+/).filter((w) => w.length >= 3));
+          let giao = 0;
+          tapTuBaiNay.forEach((w) => {
+            if (tapTuKhac.has(w)) giao++;
+          });
+          const hop = tapTuBaiNay.size + tapTuKhac.size - giao;
+          const jaccard = hop > 0 ? giao / hop : 0;
+          if (jaccard >= 0.8) {
+            nghiVanSaoChep = true;
+            hanChe.push(
+              `Cảnh báo AI: Phát hiện độ tương đồng cao (${Math.round(jaccard * 100)}%) với một bài nộp khác trong lớp — giảng viên cần đối chiếu đạo văn.`,
+            );
+            tyLeHoanThanh -= 0.2;
+            break;
+          }
+        }
+      }
+    }
+
     if (hanChe.length === 0) {
       hanChe.push('Có thể bổ sung thêm ví dụ kiểm thử thực tế để bài làm hoàn thiện hơn.');
     }
@@ -1102,8 +1149,8 @@ export class DichVuTroLyAiService {
     const banNhap = await this.khoTroLyAi.taoBanNhap({
       idLopHocPhan: baiNop.baiTap.idLopHocPhan,
       idGiaoVien,
-      loaiBanNhap: LoaiBanNhapAI.NHAN_XET,
-      tieuDe: `Gợi ý nhận xét bài nộp: ${baiNop.nguoiNop.hoTen} - ${baiNop.baiTap.tieuDe}`,
+      loaiBanNhap: LoaiBanNhapAI.CHAM_BAI,
+      tieuDe: `AI rà soát chấm bài: ${baiNop.nguoiNop.hoTen} - ${baiNop.baiTap.tieuDe}`,
       duLieuJson: {
         idBaiNop: baiNop.id,
         idBaiTap: baiNop.idBaiTap,
@@ -1113,6 +1160,7 @@ export class DichVuTroLyAiService {
         nhanXetGoiY,
         uuDiem,
         hanChe,
+        nghiVanSaoChep,
       },
     });
 
@@ -1245,7 +1293,8 @@ export class DichVuTroLyAiService {
         });
         this.nhatKy.log(`Đã đăng kế hoạch bài giảng / tóm tắt [${banNhap.tieuDe}] lên bảng tin lớp.`);
       } else if (
-        banNhap.loaiBanNhap === LoaiBanNhapAI.NHAN_XET &&
+        (banNhap.loaiBanNhap === LoaiBanNhapAI.NHAN_XET ||
+          banNhap.loaiBanNhap === LoaiBanNhapAI.CHAM_BAI) &&
         noiDungJson?.idBaiNop &&
         this.prisma.baiNop?.update
       ) {

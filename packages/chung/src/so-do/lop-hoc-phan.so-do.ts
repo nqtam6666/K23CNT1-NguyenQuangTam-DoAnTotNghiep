@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { truyVanPhanTrangSchema } from './phan-trang.so-do';
-import { TrangThaiBuoiHoc } from '../hang-so/trang-thai.hang-so';
+import { TrangThaiBuoiHoc, VaiTroTrongLop } from '../hang-so/trang-thai.hang-so';
 
 // ==========================================
 // 1. LỚP HỌC PHẦN
@@ -93,6 +93,9 @@ export const taoThoiKhoaBieuSchema = z.object({
     .min(1, 'Số tiết tối thiểu là 1')
     .max(5, 'Số tiết một buổi tối đa là 5'),
   phongHoc: z.string().max(50, 'Tên phòng học tối đa 50 ký tự').optional().nullable(),
+  viDo: z.number().finite().min(-90).max(90).optional().nullable(),
+  kinhDo: z.number().finite().min(-180).max(180).optional().nullable(),
+  banKinhMet: z.number().int().min(20).max(500).optional(),
 });
 
 export const capNhatThoiKhoaBieuSchema = taoThoiKhoaBieuSchema.partial();
@@ -141,3 +144,59 @@ export const capNhatBuoiHocSchema = z.object({
 
 export type TaoBuoiHocInput = z.infer<typeof taoBuoiHocSchema>;
 export type CapNhatBuoiHocInput = z.infer<typeof capNhatBuoiHocSchema>;
+
+// ==========================================
+// 5. TỰ SINH LỊCH BUỔI HỌC THEO TÍN CHỈ (3 TÍN = 45 GIỜ, 10-11 BUỔI)
+// ==========================================
+
+export const sinhLichBuoiHocSchema = z.object({
+  ngayBatDau: z
+    .string({ required_error: 'Ngày bắt đầu không được để trống' })
+    .refine((val) => !isNaN(Date.parse(val)), 'Ngày bắt đầu không hợp lệ'),
+  tongSoGio: z.number().int().min(15, 'Tối thiểu 15 giờ').max(120, 'Tối đa 120 giờ').default(45),
+  soBuoiDuKien: z.number().int().min(1, 'Tối thiểu 1 buổi').max(30, 'Tối đa 30 buổi').default(10),
+  soBuoiMoiTuan: z.number().int().min(1, 'Tối thiểu 1 buổi/tuần').max(6, 'Tối đa 6 buổi/tuần').default(1),
+  cacThuTrongTuan: z
+    .array(z.number().int().min(2).max(8))
+    .min(1, 'Chọn ít nhất 1 thứ trong tuần')
+    .default([2]),
+  gioBatDau: z
+    .string()
+    .regex(/^\d{2}:\d{2}$/, 'Giờ bắt đầu phải theo định dạng HH:mm (VD: 07:30)')
+    .default('07:30'),
+  phutMoiTiet: z.number().int().min(30).max(60).default(45),
+  viDoPhong: z.number().finite().min(-90).max(90).optional().nullable(),
+  kinhDoPhong: z.number().finite().min(-180).max(180).optional().nullable(),
+  banKinhMet: z.number().int().min(20).max(500).default(100),
+  xoaLichCuChuaDienRa: z.boolean().default(false),
+});
+
+export type SinhLichBuoiHocInput = z.infer<typeof sinhLichBuoiHocSchema>;
+
+// ==========================================
+// 6. ĐỘI NGŨ GIẢNG DẠY (TRỢ GIẢNG / MENTOR)
+// ==========================================
+
+export const themThanhVienGiangDaySchema = z.object({
+  idNguoiDung: z
+    .string({ required_error: 'Người dùng không được để trống' })
+    .uuid('ID người dùng phải là UUID hợp lệ'),
+  vaiTroLop: z
+    .nativeEnum(VaiTroTrongLop)
+    .default(VaiTroTrongLop.TRO_GIANG),
+});
+
+export type ThemThanhVienGiangDayInput = z.infer<typeof themThanhVienGiangDaySchema>;
+
+// ==========================================
+// 7. THÔNG BÁO NHẮC TIẾT HỌC THEO GPS
+// ==========================================
+
+export const nhacTietGpsSchema = z.object({
+  viDo: z.number().finite().min(-90).max(90),
+  kinhDo: z.number().finite().min(-180).max(180),
+  tocDoDiChuyenKmh: z.number().finite().min(5).max(80).default(20),
+});
+
+export type NhacTietGpsInput = z.infer<typeof nhacTietGpsSchema>;
+

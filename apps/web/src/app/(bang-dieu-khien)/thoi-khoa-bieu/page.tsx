@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { useQuery } from '@tanstack/react-query';
 import {
   Calendar as CalendarIcon,
@@ -9,13 +10,35 @@ import {
   MapPin,
   User,
   Filter,
+  List,
+  Navigation,
+  Clock,
+  ArrowRight,
+  Loader2,
 } from 'lucide-react';
 import { mayKhachApi } from '../../../tien-ich/may-khach-api';
+import { thongBao } from '../../../tien-ich/thong-bao';
 import { ThoiKhoaBieu, HocKy } from '@lms/chung';
 import { KhungXuong } from '../../../thanh-phan/khung-xuong';
 
+interface NhacTietGpsItem {
+  idBuoiHoc: string;
+  idLopHocPhan: string;
+  tenLopHocPhan: string;
+  chuDe: string;
+  thoiGianBD: string;
+  conLaiPhut: number;
+  khoangCachMet: number | null;
+  thoiGianDiChuyenPhut: number | null;
+  mucDo: 'DA_DEN_LOP' | 'NEN_XUAT_PHAT_NGAY' | 'SAP_DEN_GIO';
+  thongDiep: string;
+}
+
 export default function TrangThoiKhoaBieu() {
   const [idHocKyLoc, setIdHocKyLoc] = useState<string>('');
+  const [cheDoXem, setCheDoXem] = useState<'TUAN' | 'BUOI'>('TUAN');
+  const [dangKiemTraGps, setDangKiemTraGps] = useState(false);
+  const [nhacTietGps, setNhacTietGps] = useState<NhacTietGpsItem[] | null>(null);
 
   // Lấy danh sách học kỳ để lọc
   const { data: danhSachHocKy } = useQuery<HocKy[]>({
@@ -36,6 +59,51 @@ export default function TrangThoiKhoaBieu() {
       return res.data.duLieu || [];
     },
   });
+
+  // Lấy danh sách từng buổi học (Chế độ Classroom)
+  const { data: danhSachBuoiHoc, isLoading: dangTaiBuoi } = useQuery<any[]>({
+    queryKey: ['buoi-hoc-ca-nhan'],
+    queryFn: async () => {
+      const res = await mayKhachApi.get('/thoi-khoa-bieu/buoi-hoc-ca-nhan');
+      return res.data.duLieu || [];
+    },
+    enabled: cheDoXem === 'BUOI',
+  });
+
+  const xuLyKiemTraGps = () => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      thongBao.thatBai('Trình duyệt không hỗ trợ GPS', 'Vui lòng cấp quyền định vị trên trình duyệt.');
+      return;
+    }
+    setDangKiemTraGps(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const res = await mayKhachApi.post('/thoi-khoa-bieu/nhac-tiet-gps', {
+            viDo: pos.coords.latitude,
+            kinhDo: pos.coords.longitude,
+            tocDoDiChuyenKmh: 20,
+          });
+          const ds: NhacTietGpsItem[] = res.data?.duLieu?.danhSachNhacNho || res.data?.danhSachNhacNho || [];
+          setNhacTietGps(ds);
+          if (ds.length === 0) {
+            thongBao.thongTin('Không có tiết sắp tới trong 2 giờ tới', 'Lịch học của bạn hiện đang trống.');
+          } else {
+            thongBao.thanhCong(`Có ${ds.length} tiết học sắp diễn ra`, ds[0].thongDiep);
+          }
+        } catch {
+          thongBao.thatBai('Không thể kiểm tra lịch theo GPS', 'Vui lòng thử lại sau.');
+        } finally {
+          setDangKiemTraGps(false);
+        }
+      },
+      () => {
+        setDangKiemTraGps(false);
+        thongBao.thatBai('Chưa cấp quyền vị trí', 'Hãy cho phép truy cập GPS để nhận nhắc nhở thời gian xuất phát.');
+      },
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  };
 
   const cacThu = [
     { ma: 2, ten: 'Thứ Hai' },
@@ -100,6 +168,49 @@ export default function TrangThoiKhoaBieu() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
+          {/* Chuyển đổi Xem theo Tuần / Xem theo từng Buổi */}
+          <div className="inline-flex items-center bg-surface border border-border rounded-[var(--radius)] p-0.5">
+            <button
+              type="button"
+              onClick={() => setCheDoXem('TUAN')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono rounded-[6px] transition-colors cursor-pointer ${
+                cheDoXem === 'TUAN'
+                  ? 'bg-accent text-white font-semibold'
+                  : 'text-muted hover:text-text'
+              }`}
+            >
+              <CalendarIcon className="w-3.5 h-3.5" />
+              <span>Theo tuần</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setCheDoXem('BUOI')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-mono rounded-[6px] transition-colors cursor-pointer ${
+                cheDoXem === 'BUOI'
+                  ? 'bg-accent text-white font-semibold'
+                  : 'text-muted hover:text-text'
+              }`}
+            >
+              <List className="w-3.5 h-3.5" />
+              <span>Theo buổi</span>
+            </button>
+          </div>
+
+          {/* Kiểm tra nhắc tiết theo GPS */}
+          <button
+            type="button"
+            onClick={xuLyKiemTraGps}
+            disabled={dangKiemTraGps}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-accent-soft hover:bg-accent hover:text-white border border-accent text-accent text-[12.5px] font-semibold rounded-[var(--radius)] transition-colors cursor-pointer shrink-0 disabled:opacity-60"
+          >
+            {dangKiemTraGps ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Navigation className="w-3.5 h-3.5" />
+            )}
+            <span>Nhắc tiết GPS</span>
+          </button>
+
           {/* Lọc theo học kỳ */}
           <div className="flex items-center gap-2 bg-surface border border-border rounded-[var(--radius)] px-3 py-2 shadow-2xs">
             <Filter className="w-3.5 h-3.5 text-muted shrink-0" />
@@ -127,7 +238,119 @@ export default function TrangThoiKhoaBieu() {
         </div>
       </div>
 
-      {/* Grid Thời khóa biểu dạng Lịch tuần */}
+      {/* Kết quả nhắc tiết học theo GPS */}
+      {nhacTietGps && nhacTietGps.length > 0 && (
+        <div className="bg-surface border border-accent rounded-[var(--radius)] p-4 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-accent font-bold flex items-center gap-1.5">
+              <Navigation className="w-3.5 h-3.5" />
+              Nhắc tiết học thông minh theo vị trí GPS
+            </p>
+            <button
+              type="button"
+              onClick={() => setNhacTietGps(null)}
+              className="text-[12px] text-muted hover:text-text cursor-pointer"
+            >
+              Đóng
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            {nhacTietGps.map((item) => (
+              <div
+                key={item.idBuoiHoc}
+                className="p-3 rounded-[var(--radius)] border border-border bg-bg flex items-start justify-between gap-3"
+              >
+                <div className="space-y-1">
+                  <p className="font-mono text-[12.5px] font-bold text-text">
+                    {item.tenLopHocPhan}
+                  </p>
+                  <p className="text-[12.5px] text-muted leading-snug">{item.thongDiep}</p>
+                </div>
+                <Link
+                  href={`/lop-hoc-phan/${item.idLopHocPhan}`}
+                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-accent hover:underline shrink-0"
+                >
+                  Vào lớp <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Chế độ xem Theo từng buổi (Classroom) */}
+      {cheDoXem === 'BUOI' ? (
+        <div className="bg-surface border border-border rounded-[var(--radius)] p-4 space-y-3">
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <div>
+              <h2 className="font-mono text-[15px] font-bold text-text">
+                Danh sách buổi học theo tiến trình tín chỉ
+              </h2>
+              <p className="text-[12.5px] text-muted mt-0.5">
+                Hiển thị chi tiết từng buổi học đã sinh từ khung 3 tín chỉ (45 giờ / 10–11 buổi).
+              </p>
+            </div>
+            <span className="font-mono text-[12px] text-accent font-semibold tabular-nums">
+              {danhSachBuoiHoc?.length || 0} buổi
+            </span>
+          </div>
+
+          {dangTaiBuoi ? (
+            <div className="space-y-2.5">
+              {[1, 2, 3, 4].map((i) => (
+                <KhungXuong key={i} className="h-16 w-full" />
+              ))}
+            </div>
+          ) : !danhSachBuoiHoc || danhSachBuoiHoc.length === 0 ? (
+            <p className="text-[13px] text-muted py-8 text-center">
+              Chưa có buổi học nào được tạo. Giảng viên hoặc giáo vụ có thể tự động sinh lịch buổi học theo tín chỉ trong chi tiết lớp học phần.
+            </p>
+          ) : (
+            <div className="divide-y divide-border">
+              {danhSachBuoiHoc.map((buoi) => (
+                <div
+                  key={buoi.id}
+                  className="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-mono text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-accent-soft text-accent">
+                        {buoi.lopHocPhan?.maLopHocPhan}
+                      </span>
+                      <span className="font-mono text-[11px] text-muted tabular-nums flex items-center gap-1">
+                        <Clock className="w-3 h-3" />
+                        {new Date(buoi.thoiGianBD).toLocaleString('vi-VN', {
+                          weekday: 'short',
+                          day: '2-digit',
+                          month: '2-digit',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}{' '}
+                        →{' '}
+                        {new Date(buoi.thoiGianKT).toLocaleTimeString('vi-VN', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
+                    </div>
+                    <p className="text-[13.5px] font-semibold text-text">{buoi.chuDe}</p>
+                    <p className="text-[12px] text-muted">
+                      {buoi.lopHocPhan?.tenLopHocPhan} · Trạng thái: {buoi.trangThai}
+                      {buoi.batDiemDanhQr ? ' · Đang mở QR động' : ''}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/lop-hoc-phan/${buoi.idLopHocPhan}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-bg hover:bg-active-bg border border-border rounded-[var(--radius)] text-[12px] font-semibold text-text shrink-0"
+                  >
+                    Mở lớp học <ArrowRight className="w-3.5 h-3.5 text-accent" />
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : (
       <div className="bg-surface border border-border rounded-[var(--radius)] overflow-hidden shadow-2xs">
         {/* Chỉ dẫn cuộn ngang trên tablet / mobile */}
         <div className="px-4 py-2 bg-bg border-b border-border flex items-center justify-between text-[11px] text-muted xl:hidden">
@@ -258,6 +481,7 @@ export default function TrangThoiKhoaBieu() {
           </table>
         </div>
       </div>
+      )}
     </div>
   );
 }
